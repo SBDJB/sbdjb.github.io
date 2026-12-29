@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortune Horoscope: tap the orb, read your day</title>
+<meta name="description" content="Tap the crystal orb to reveal your daily horoscope, with star ratings for love, career, money and health, then see your week, month and year ahead. Free for iPhone and Android.">
+<link rel="canonical" href="https://soluntion.com/fortune-horoscope/">
+<link rel="icon" type="image/webp" href="assets/icon.webp">
+<link rel="apple-touch-icon" href="../assets/icon-fortunehoroscope.webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fortune Horoscope: tap the orb, read your day">
+<meta property="og:description" content="Tap the crystal orb to reveal your daily horoscope, with star ratings for love, career, money and health, then see your week, month and year ahead. Free for iPhone and Android.">
+<meta property="og:url" content="https://soluntion.com/fortune-horoscope/">
+<meta property="og:image" content="https://soluntion.com/fortune-horoscope/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a1b5c">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fortune Horoscope","applicationCategory":"EntertainmentApplication","operatingSystem":"iOS 17.0 or later, Android 8.0 or later","url":"https://soluntion.com/fortune-horoscope/","image":"https://soluntion.com/fortune-horoscope/assets/share.jpg","description":"Tap the crystal orb to reveal your daily horoscope, with star ratings for love, career, money and health, then see your week, month and year ahead. Free for iPhone and Android.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Soluntion Labs","url":"https://soluntion.com/"}}
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #17103a; --deep: #100b28; --panel: #1f1842; --line: #40376b;
+    --fg: #f4eeff; --muted: #b5a9d6; --lilac: #f2c56b; --pink: #f2c56b; --green: #8fd0a4;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.6; -webkit-font-smoothing: antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--lilac); }
+  :focus-visible { outline: 3px solid var(--lilac); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header.site { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+  .brand img { display: block; height: 42px; width: auto; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: .95rem; }
+  nav a:hover { color: var(--fg); }
+
+  h1 { font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.06; letter-spacing: -.03em; margin: 22px 0 18px; text-wrap: balance; }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.2; letter-spacing: -.02em; margin: 0 0 10px; text-wrap: balance; }
+  h3 { font-size: 1.08rem; margin: 0 0 6px; }
+  p { margin: 0; }
+  .sub { color: var(--muted); max-width: 62ch; margin-bottom: 30px; }
+  section { padding: 72px 0; scroll-margin-top: 10px; }
+  section.deep { background: var(--deep); }
+
+  .hero { padding: 40px 0 80px; }
+  .hero .wrap { display: grid; gap: 48px; align-items: center; }
+  .app-name { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 1.25rem; }
+  .app-name img { width: 60px; height: 60px; border-radius: 15px; }
+  .lede { color: var(--muted); font-size: 1.18rem; max-width: 46ch; }
+  .stores { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 26px 0 8px; }
+  .stores a { line-height: 0; }
+  .stores .ios img { height: 50px; width: auto; }
+  .stores .android img { height: 75px; width: auto; }
+  .fine { color: var(--muted); font-size: .92rem; }
+
+  .hero { background: linear-gradient(#2a1b5c, var(--bg) 85%); }
+  .top { background: #2a1b5c; }
+
+  /* The orb: pick a sign, tap the orb, like in the app. */
+  .demo { width: 100%; max-width: 420px; margin: 0 auto; text-align: center; }
+  .signs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; border: 0; margin: 0; padding: 0; min-width: 0; }
+  .signs legend { padding: 0 0 12px; width: 100%; color: var(--muted); }
+  .signs button { aspect-ratio: 1; width: 100%; border-radius: 50%; border: 1.5px solid var(--line); background: var(--panel); padding: 0; cursor: pointer; line-height: 0; }
+  .signs button:hover { border-color: var(--lilac); }
+  .signs button[aria-pressed="true"] { background: var(--lilac); border-color: var(--lilac); }
+  .signs svg { width: 54%; height: 54%; fill: var(--lilac); }
+  .signs button[aria-pressed="true"] svg { fill: #1a1233; }
+  .picked { font: 1.7rem/1.2 Georgia, "Noto Serif", serif; color: var(--lilac); margin-top: 18px; }
+  .picked small { display: block; font: .92rem/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--muted); }
+  .orb { display: block; width: 100%; height: 320px; border: 0; background: none; padding: 0; cursor: pointer; border-radius: 24px; }
+  .orb canvas { display: block; width: 100%; height: 100%; }
+  .hint { font: 1.1rem/1.5 Georgia, "Noto Serif", serif; color: var(--muted); }
+  .card { text-align: left; background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 20px; margin-top: 16px; }
+  .card.on { animation: rise .6s cubic-bezier(.2,.8,.3,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(40px) scale(.95); } }
+  .card .label { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .card h3 { font: 1.4rem/1.25 Georgia, "Noto Serif", serif; margin: 4px 0 8px; }
+  .card ul { list-style: none; margin: 14px 0; padding: 12px 0 0; border-top: 1px solid var(--line); }
+  .card li { padding: 3px 0 7px; color: var(--muted); font-size: .93rem; line-height: 1.45; }
+  .card li b { display: flex; justify-content: space-between; color: var(--fg); font-size: 1rem; }
+  .card li span { color: var(--lilac); letter-spacing: .1em; } .card li span i { color: #5d5488; font-style: normal; }
+  .lucky { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; }
+  .lucky div { background: #2b2257; border-radius: 14px; padding: 10px 6px; text-align: center; }
+  .lucky dt { font-size: .72rem; color: var(--muted); line-height: 1.3; } .lucky dd { margin: 3px 0 0; font-weight: 700; font-size: .95rem; line-height: 1.3; }
+  .advice { font: italic 1.08rem/1.4 Georgia, "Noto Serif", serif; color: var(--lilac); text-align: center; margin-top: 16px; }
+  .again { font: inherit; font-weight: 600; color: #fff; background: #6a4cd6; border: 0; border-radius: 999px; padding: 11px 24px; margin-top: 18px; cursor: pointer; }
+  .again:hover { background: #5b3ec6; }
+
+  .parts { display: grid; gap: 28px; }
+  .parts p, .spans p { color: var(--muted); }
+  .parts .big { font: 1.6rem/1.2 Georgia, "Noto Serif", serif; color: var(--lilac); margin-bottom: 10px; }
+  .spans { display: grid; gap: 18px; }
+  .spans div { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+  .spans h3 { font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
+  .spans h3 em { font: 700 .74rem/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #1a1233; background: var(--lilac); border-radius: 999px; padding: 5px 10px; }
+  [hidden] { display: none !important; }
+
+  figure { margin: 0; }
+  figcaption { margin-top: 12px; font-size: .95rem; line-height: 1.45; }
+
+  .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 28px; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: block; font-size: 1.5rem; font-weight: 700; color: var(--pink); margin-bottom: 4px; }
+  .steps p, .rules p { color: var(--muted); }
+
+  .shots { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 14px; }
+  .shots figure { flex: 0 0 min(230px, 66vw); scroll-snap-align: start; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 26px; border: 1px solid var(--line); }
+  .shots figcaption { color: var(--muted); }
+
+  .pricing { display: grid; gap: 28px; }
+  .table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
+  th, td { text-align: right; padding: 11px 0 11px 14px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  thead th { color: var(--muted); font-weight: 600; font-size: .9rem; }
+  tbody th { font-weight: 600; }
+  tbody th small { display: block; color: var(--muted); font-weight: 400; font-size: .86rem; }
+  .plain { margin: 26px 0 0; padding-left: 20px; color: var(--muted); max-width: 68ch; }
+  .plain li { padding: 4px 0; }
+  .plain strong { color: var(--fg); }
+
+  .rules { display: grid; gap: 24px; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; padding: 16px 0; }
+  summary:hover { color: var(--lilac); }
+  details p { color: var(--muted); max-width: 68ch; padding: 0 0 18px; }
+  .mail { font-weight: 600; }
+
+  .last { text-align: center; }
+  .last .stores { justify-content: center; }
+  footer.site { border-top: 1px solid var(--line); padding: 28px 0 56px; color: var(--muted); font-size: .88rem; }
+  footer.site .links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  footer.site a { color: var(--muted); }
+  footer.site p { margin-top: 14px; max-width: 78ch; }
+
+  @media (min-width: 760px) {
+    .hero .wrap { grid-template-columns: 1.1fr .9fr; align-items: start; } .hero .intro { padding-top: 60px; }
+    .steps, .rules { grid-template-columns: repeat(3, 1fr); }
+    .parts { grid-template-columns: repeat(4, 1fr); }
+    .spans { grid-template-columns: repeat(2, 1fr); }
+    .pricing { grid-template-columns: 1fr 1fr; gap: 56px; }
+  }
+  @media (min-width: 1040px) { .shots figure { flex: 1 1 0; } }
+  @media (max-width: 560px) {
+    nav a { margin-left: 14px; } nav a.opt { display: none; }
+    .brand img { height: 32px; }
+    section { padding: 54px 0; }
+    .hero { padding: 20px 0 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card.on { animation: none; } }
+  .yes { color: var(--green); font-weight: 700; } .no { color: var(--muted); }
+  @media (max-width: 410px) { .stores .ios img { height: 44px; } .stores .android img { height: 66px; } }
+</style>
+</head>
+<body>
+
+<div class="top"><header class="site wrap">
+  <a class="brand" href="/"><img src="../assets/brand/soluntion-logo-dark.svg" alt="Soluntion Labs" width="231" height="42"></a>
+  <nav>
+    <a class="opt" href="#readings">Readings</a>
+    <a href="#plus">Plus</a>
+    <a href="#help">Help</a>
+  </nav>
+</header></div>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div class="intro">
+        <div class="app-name"><img src="assets/icon.webp" alt="" width="60" height="60">Fortune Horoscope</div>
+        <h1>Tap the orb. Read your day.</h1>
+        <p class="lede">Your horoscope waits inside a crystal orb. Tap it, watch it burst into stars, and see what today holds for your sign.</p>
+        <div class="stores">
+          <a class="ios" href="https://apps.apple.com/app/id6837154533"><img src="../assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+          <a class="android" href="https://play.google.com/store/apps/details?id=com.soluntion.fortunehoroscope"><img src="../assets/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
+        </div>
+        <p class="fine">Free, with no account. In 36 languages.</p>
+      </div>
+      <div class="demo" id="demo">
+        <fieldset class="signs"><legend>Pick your sign</legend></fieldset>
+        <p class="picked" aria-live="polite"></p>
+        <button class="orb" type="button" aria-label="Tap the orb to reveal a sample reading"><canvas></canvas></button>
+        <p class="hint">Go on, tap the orb</p>
+        <div aria-live="polite"><div class="card" tabindex="-1" hidden></div></div>
+        <button class="again" type="button" hidden>Try another sign</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep">
+    <div class="wrap">
+      <h2>More than one line about your sign</h2>
+      <p class="sub">Every reading is put together from the few details you enter: your name, birthday and gender.</p>
+      <div class="parts">
+        <div><p class="big" aria-hidden="true">★★★★★</p><h3>Love, career, money and health</h3><p>A star rating for each, with a few words on why.</p></div>
+        <div><p class="big" aria-hidden="true">Rose</p><h3>Lucky number and color</h3><p>Fresh ones every day.</p></div>
+        <div><p class="big" aria-hidden="true">Sunset</p><h3>Your best time of day</h3><p>From early morning to late night.</p></div>
+        <div><p class="big" aria-hidden="true">“Look up tonight.”</p><h3>A piece of advice</h3><p>One small thought to carry with you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>A little ritual for every day</h2>
+      <p class="sub">It takes a few seconds, and a reminder can tell you when your new reading is ready.</p>
+      <ol class="steps">
+        <li><h3>Tell it about you</h3><p>Your name, birthday and gender, just once. The app finds your sign.</p></li>
+        <li><h3>Tap the orb</h3><p>It glows, bursts into gold stars, and your reading rises up.</p></li>
+        <li><h3>Come back tomorrow</h3><p>There’s a new orb, with a new reading, every day.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="deep" id="readings">
+    <div class="wrap">
+      <h2>See today, or the whole year</h2>
+      <p class="sub">Four tabs, one tap apart. Each has its own headline, star ratings and lucky number.</p>
+      <div class="spans">
+        <div><h3>Today</h3><p>Your daily reading, with the best time of day.</p></div>
+        <div><h3>This Week <em>Plus</em></h3><p>A reading for your whole week, with your three best days.</p></div>
+        <div><h3>This Month</h3><p>What the month holds, with your power days and your personal number.</p></div>
+        <div><h3>This Year</h3><p>The big picture, with your best months and your personal number for the year.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Inside the app</h2>
+      <p class="sub">Shown on Android. The iPhone app works the same way.</p>
+      <div class="shots" tabindex="0" role="region" aria-label="App screenshots">
+        <figure><img src="assets/screen-orb.webp" width="640" height="1436" loading="lazy" alt="The Today tab with a glowing purple orb that shows the Gemini symbol"><figcaption>Today’s reading, waiting in the orb</figcaption></figure>
+        <figure><img src="assets/screen-today.webp" width="640" height="1436" loading="lazy" alt="A daily reading for Gemini with star ratings for love, career, money and health"><figcaption>Your day, with star ratings</figcaption></figure>
+        <figure><img src="assets/screen-week.webp" width="640" height="1436" loading="lazy" alt="The This Week tab with a weekly reading"><figcaption>Your whole week, with Plus</figcaption></figure>
+        <figure><img src="assets/screen-month.webp" width="640" height="1436" loading="lazy" alt="The This Month tab with a monthly reading and a personal number"><figcaption>The month ahead</figcaption></figure>
+        <figure><img src="assets/screen-calendar.webp" width="640" height="1436" loading="lazy" alt="The reading calendar with past days to choose from"><figcaption>Look back at any day, with Plus</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep" id="plus">
+    <div class="wrap">
+      <h2>Free every day, with Plus if you want more</h2>
+      <p class="sub">Your daily, monthly and yearly readings are always free, with ads. The optional Fortune Horoscope Plus adds the rest.</p>
+      <div class="table"><table>
+        <caption>What’s included</caption>
+        <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Plus</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">Today’s reading</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">This Month and This Year</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">This Week</th><td class="no">–</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Tomorrow’s reading</th><td>Headline and stars, after a short video</td><td>The full reading, no video</td></tr>
+            <tr><th scope="row">Reading calendar: look back at any day</th><td class="no">–</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Daily reminder and sharing</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Ads</th><td>Yes</td><td class="yes">None</td></tr>
+        </tbody>
+      </table></div>
+      <ul class="plain">
+        <li><strong>Monthly or yearly.</strong> The yearly plan starts with a 7-day free trial for new subscribers.</li>
+        <li><strong>It renews automatically</strong> until you cancel, at least 24 hours before the period ends.</li>
+        <li>The Plus page in the app shows the current price in your currency.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap">
+      <h2>Private by design</h2>
+      <p class="sub">There’s no account to create, and we never ask for your email.</p>
+      <div class="rules">
+        <div><h3>Your details stay with you</h3><p>Your name, birthday and gender are saved on your phone. They are never sent to us or used for ads.</p></div>
+        <div><h3>Readings are made on your phone</h3><p>The app puts them together itself, so nobody else sees what you read.</p></div>
+        <div><h3>Ads only in the free version</h3><p>The free version shows Google AdMob ads, which may use your advertising ID. <a href="/fortune-horoscope-privacy/">Read the privacy policy</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep" id="help">
+    <div class="wrap">
+      <h2>Questions and help</h2>
+      <p class="sub">Can’t find your answer? Write to <a class="mail" href="mailto:support@soluntion.com?subject=Fortune%20Horoscope">support@soluntion.com</a>.</p>
+        <details><summary>Is Fortune Horoscope free?</summary><p>Yes. Today’s, this month’s and this year’s readings are free, with ads. Fortune Horoscope Plus is an optional subscription that adds more readings and removes the ads.</p></details>
+        <details><summary>Why does my reading stay the same all day?</summary><p>That’s how it works. You get one reading a day, and it stays put so you can come back to it. The weekly, monthly and yearly readings also stay the same until the next one begins.</p></details>
+        <details><summary>What do you use my name, birthday and gender for?</summary><p>Only to put your readings together. Your birthday gives your zodiac sign. You can choose “Prefer not to say” for gender. These details stay on your phone.</p></details>
+        <details><summary>How do I cancel Plus?</summary><p>On iPhone, open the Settings app → your name → Subscriptions. On Android, open Google Play → your profile picture → Payments &amp; subscriptions. Cancel at least 24 hours before the period ends. Deleting the app doesn’t cancel it.</p></details>
+        <details><summary>I bought Remove ads before. Do I keep it?</summary><p>Yes. The app stays free of ads for you. On a new phone, sign in to the same store account you bought it with. If ads still show, open Fortune Horoscope Plus in the app and tap Restore.</p></details>
+        <details><summary>I have a new phone. What do I need to move?</summary><p>Nothing. Enter the same name, birthday and gender, and you’ll get the same readings, even if you switch between iPhone and Android.</p></details>
+        <details><summary>How do I turn off the sound or the reminder?</summary><p>Open Settings in the app. The chime, the vibration and the daily reminder each have their own switch.</p></details>
+        <details><summary>Are the readings real predictions?</summary><p>No. They’re for entertainment and reflection only, and they aren’t advice about health, money or anything else.</p></details>
+    </div>
+  </section>
+
+  <section class="last">
+    <div class="wrap">
+      <h2>Your orb is waiting</h2>
+      <div class="stores">
+          <a class="ios" href="https://apps.apple.com/app/id6837154533"><img src="../assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+          <a class="android" href="https://play.google.com/store/apps/details?id=com.soluntion.fortunehoroscope"><img src="../assets/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
+        </div>
+      <p class="fine">Free to install, with ads and an optional subscription. iPhone needs iOS 17 or later. Android needs version 8 or later.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="links">
+      <a href="/">All our apps</a>
+      <a href="/fortune-cookie/">Fortune Cookie</a>
+      <a href="/fortune-horoscope-privacy/">Privacy policy</a>
+      <a href="mailto:support@soluntion.com?subject=Fortune%20Horoscope">Contact</a>
+    </div>
+    <p>Horoscopes are for entertainment and reflection only. &copy; 2026 Soluntion Labs. Apple and the App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </div>
+</footer>
+
+<script>
+// The orb at the top. Its look, its burst and every line of the sample readings are the app's own.
+(() => {
+  const app = {"signs":[["aries","Aries","Mar 21 – Apr 19","fire","M35 363H-35V-125Q-35 -209 -75 -255Q-116 -302 -189 -302Q-256 -302 -299 -255Q-343 -208 -343 -138Q-343 -74 -302 -31Q-261 12 -200 12V73Q-293 73 -354 13Q-414 -46 -414 -138Q-414 -238 -352 -300Q-290 -363 -189 -363Q-116 -363 -70 -329Q-23 -296 0 -224Q23 -296 70 -329Q116 -363 189 -363Q290 -363 352 -301Q414 -239 414 -138Q414 -46 354 13Q293 73 200 73V12Q261 12 302 -31Q343 -73 343 -138Q343 -209 300 -255Q256 -302 189 -302Q115 -302 75 -255Q35 -208 35 -125Z",["Aries leads from the front, and {period} the front is exactly where you belong.","Your Aries drive cuts through hesitation like a blade.","As the first sign of the zodiac, beginnings suit you, and a fresh one is close.","Channel your Aries energy into one clear goal instead of five half-finished ones."]],["taurus","Taurus","Apr 20 – May 20","earth","M-130 -105Q-196 -147 -231 -214Q-265 -281 -293 -299Q-321 -318 -384 -318V-379Q-339 -379 -300 -373Q-261 -367 -232 -339Q-203 -311 -183 -273Q-163 -234 -139 -201Q-114 -168 -78 -154Q-43 -139 0 -139Q42 -139 79 -156Q116 -173 141 -206Q166 -238 185 -274Q203 -309 233 -339Q262 -368 303 -373Q344 -379 384 -379V-318Q322 -318 294 -300Q266 -282 232 -215Q197 -149 129 -105Q190 -70 224 -10Q259 50 259 119Q259 227 183 303Q106 379 0 379Q-106 379 -183 302Q-259 226 -259 119Q-259 50 -224 -10Q-190 -69 -130 -105ZM185 119Q185 44 131 -11Q76 -66 0 -66Q-75 -66 -130 -11Q-185 44 -185 119Q-185 195 -130 250Q-75 304 0 304Q76 304 131 250Q185 195 185 119Z",["Taurus knows the value of patience, and {period} that patience starts paying out.","Treat yourself well {period}; comfort fuels your best work, Taurus.","Your Taurus loyalty is noticed and will be returned.","Beauty and calm feed your soul, so make room for both."]],["gemini","Gemini","May 21 – Jun 20","air","M-374 354Q-308 329 -238 313V-313Q-322 -332 -374 -354V-416Q-212 -350 0 -350Q212 -350 374 -416V-354Q317 -330 238 -312V313Q307 328 374 354V416Q283 380 194 365Q104 350 0 350Q-101 350 -192 365Q-282 380 -374 416ZM-168 -299V301Q-89 288 0 288Q89 288 168 301V-299Q85 -288 0 -288Q-85 -288 -168 -299Z",["Gemini, your two sides are working as a team {period}.","Your Gemini wit opens doors that stay closed for others.","Variety is your vitamin, so mix up your routine a little.","A message or a chance meeting carries more weight than it first seems."]],["cancer","Cancer","Jun 21 – Jul 22","water","M-421 271V201Q-332 243 -225 266Q-119 289 -10 289Q69 289 104 280Q64 274 35 236Q7 198 7 140Q7 60 63 10Q119 -39 214 -39Q309 -39 365 10Q421 59 421 140Q421 245 320 301Q220 357 -10 357Q-118 357 -236 330Q-353 303 -421 271ZM344 140Q344 88 309 57Q275 25 214 25Q153 25 118 57Q84 88 84 140Q84 192 119 224Q154 255 214 255Q274 255 309 224Q344 192 344 140ZM421 -271V-201Q331 -244 223 -266Q115 -289 10 -289Q-64 -289 -103 -280Q-63 -273 -35 -235Q-7 -197 -7 -140Q-7 -59 -62 -10Q-118 39 -214 39Q-309 39 -365 -10Q-421 -59 -421 -140Q-421 -247 -319 -302Q-218 -357 10 -357Q112 -357 225 -333Q339 -309 421 -271ZM-344 -140Q-344 -87 -308 -56Q-273 -25 -214 -25Q-155 -25 -119 -56Q-83 -87 -83 -140Q-83 -193 -119 -224Q-155 -255 -214 -255Q-274 -255 -309 -224Q-344 -192 -344 -140Z",["Cancer, home is where your power grows {period}.","Your caring nature creates a safe harbor for someone who needs it.","The Moon, your ruler, heightens your instincts, so listen to them.","Protect your energy as fiercely as you protect the people you love."]],["leo","Leo","Jul 23 – Aug 22","fire","M-193 -127Q-206 -166 -206 -212Q-206 -323 -137 -395Q-69 -468 42 -468Q155 -468 223 -390Q291 -312 291 -182Q291 -116 276 -45Q261 26 217 134Q173 242 173 309Q173 349 194 371Q215 393 249 393Q282 393 307 379L331 444Q289 468 238 468Q172 468 133 426Q95 384 95 310Q95 218 154 83Q214 -52 214 -179Q214 -280 164 -340Q114 -400 38 -400Q-37 -400 -83 -350Q-128 -300 -128 -213Q-128 -168 -117 -132Q-47 -122 -2 -69Q43 -16 43 53Q43 130 -11 185Q-66 240 -144 240Q-221 240 -276 185Q-331 130 -331 53Q-331 -10 -292 -60Q-254 -110 -193 -127ZM-32 53Q-32 8 -65 -25Q-99 -58 -144 -58Q-188 -58 -221 -25Q-254 9 -254 53Q-254 98 -221 131Q-188 164 -144 164Q-98 164 -65 131Q-32 98 -32 53Z",["Leo, the spotlight finds you naturally {period}, so step into it.","Your generous heart makes someone's day brighter than you know.","Lead with warmth and the whole room will follow you, Leo.","Your creativity is roaring, so give it a stage."]],["virgo","Virgo","Aug 23 – Sep 22","earth","M180 -191Q193 -217 217 -246Q241 -276 261 -292H319Q348 -258 366 -197Q383 -135 383 -60Q383 49 333 143Q283 237 187 305Q194 350 210 388Q226 425 256 460H181Q142 429 123 344Q45 386 -30 398V334Q45 323 113 282Q110 251 110 215V-279Q110 -314 102 -351Q94 -387 80 -410Q52 -386 7 -313Q-39 -240 -44 -208V253H-114V-264Q-114 -300 -121 -337Q-128 -374 -144 -410Q-172 -386 -218 -313Q-263 -240 -268 -208V253H-338V-271Q-338 -342 -383 -460H-330Q-301 -417 -274 -322Q-260 -347 -228 -391Q-195 -435 -168 -460H-109Q-91 -435 -74 -394Q-58 -354 -52 -322Q-38 -348 -4 -391Q30 -434 58 -460H117Q151 -415 165 -369Q180 -324 180 -274ZM281 -241Q256 -216 224 -165Q191 -114 180 -85V233Q244 178 279 102Q313 26 313 -60Q313 -176 281 -241Z",["Virgo, your eye for detail spots the opportunity others miss.","Organizing your space organizes your mind {period}.","Your helpful nature is a gift, but remember to help yourself too.","Progress, not perfection, is the goal for you {period}."]],["libra","Libra","Sep 23 – Oct 22","air","M-418 278H417V348H-418ZM162 45H418V115H47V38Q98 22 131 -22Q164 -67 164 -119Q164 -189 117 -236Q70 -283 0 -283Q-70 -283 -117 -236Q-164 -188 -164 -119Q-164 -66 -131 -22Q-97 22 -47 38V115H-418V45H-162Q-195 16 -215 -29Q-234 -75 -234 -119Q-234 -214 -166 -281Q-98 -348 0 -348Q97 -348 166 -281Q234 -215 234 -119Q234 -75 215 -31Q196 14 162 45Z",["Libra, your sense of balance restores harmony wherever you go.","Your charm is working overtime {period}, so use it kindly.","A decision you have weighed for a while finally tips one way.","Surround yourself with beauty; it sharpens your judgment."]],["scorpio","Scorpio","Oct 23 – Nov 21","water","M137 86Q137 219 166 269Q195 318 264 318H309L290 244L426 348L290 452L309 380H264Q155 380 111 311Q67 243 67 86V-271Q67 -306 59 -343Q51 -379 37 -402Q10 -378 -36 -305Q-82 -232 -87 -200V261H-157V-256Q-157 -292 -164 -329Q-171 -366 -187 -402Q-215 -378 -260 -305Q-306 -232 -311 -200V261H-381V-263Q-381 -334 -426 -452H-373Q-344 -409 -317 -314Q-303 -339 -271 -383Q-238 -427 -211 -452H-152Q-134 -427 -117 -386Q-101 -345 -95 -314Q-81 -340 -47 -383Q-13 -426 15 -452H74Q108 -406 122 -361Q137 -316 137 -266Z",["Scorpio, your quiet intensity speaks louder than words {period}.","You see beneath the surface, and what you find gives you an edge.","Transformation is your specialty, and a small change now becomes a big one later.","Your magnetic presence draws exactly the right people closer."]],["sagittarius","Sagittarius","Nov 22 – Dec 21","fire","M-344 297 -126 78 -258 -52 -213 -97 -82 34 229 -279H-96V-343H324L344 -324V95H279V-237L-36 79L97 212L52 257L-81 124L-299 343Z",["Sagittarius, your arrow is aimed at a far horizon {period}.","Adventure calls, even if it is only a new street or a new idea.","Your optimism is the spark that keeps everyone moving.","Learning something new feeds your restless spirit {period}."]],["capricorn","Capricorn","Dec 22 – Jan 19","earth","M16 -256Q16 -298 7 -330Q-3 -362 -18 -383L-32 -402Q-73 -362 -149 -190Q-224 -18 -224 53V261H-294V-102Q-294 -228 -308 -283Q-323 -339 -354 -364Q-384 -389 -432 -389V-453Q-326 -453 -277 -380Q-227 -307 -227 -144Q-209 -217 -153 -323Q-96 -429 -70 -453H18Q45 -421 65 -369Q86 -317 86 -274V17Q86 114 105 155Q147 97 188 74Q229 51 278 51Q348 51 390 86Q432 122 432 184Q432 253 385 292Q339 331 258 331Q215 331 181 318Q146 306 106 273Q67 359 -3 406Q-73 453 -158 453V398Q-91 398 -39 357Q14 317 60 222Q34 182 25 131Q16 80 16 20ZM137 212Q155 235 190 252Q226 269 258 269Q309 269 339 246Q368 222 368 184Q368 154 344 133Q319 111 279 111Q241 111 206 135Q170 158 137 212Z",["Capricorn, every step up the mountain counts {period}.","Your discipline turns plans into achievements.","Saturn, your ruler, rewards the long game, and you are winning it.","Take a moment to look back at how far you have climbed."]],["aquarius","Aquarius","Jan 20 – Feb 18","air","M365 -47 302 -163 115 -47 51 -163 -137 -47 -201 -163 -389 -47 -420 -103 -175 -249 -115 -136 73 -253 137 -136 325 -253 420 -79ZM365 253 302 137 115 253 51 137 -137 253 -201 137 -389 253 -420 197 -175 51 -115 164 73 47 137 164 325 47 420 221Z",["Aquarius, your original ideas are ahead of their time {period}.","Your independence is a strength, but a trusted ally makes it stronger.","Think big; the future you imagine is closer than it seems.","Your friends and community lift you up {period}."]],["pisces","Pisces","Feb 19 – Mar 20","water","M-357 -29H-177Q-189 -202 -318 -376H-243Q-115 -221 -103 -29H104Q109 -127 144 -213Q178 -298 243 -376H318Q188 -204 177 -29H357V35H177Q188 202 317 376H243Q112 222 104 35H-103Q-115 226 -243 376H-317Q-189 203 -177 35H-357Z",["Pisces, your imagination paints possibilities others cannot see.","Your compassion heals more than you realize {period}.","Dreams and daydreams carry real guidance for you now.","Art, music or water will restore your spirit {period}."]]],"elements":{"fire":["Your fire element burns brightly, giving you the courage to start what others only talk about.","As a fire sign, your enthusiasm is contagious, so use it to rally the people around you.","Fire signs thrive on action, and {period} gives you plenty to act on.","Your inner flame wants movement, so do not let it smolder in waiting.","The fire in you is warm, not wild, {period}, and that warmth draws people closer.","Passion is your fuel {period}, but aim it carefully so it lights the way rather than burns out."],"earth":["As an earth sign, your practical instincts are your compass {period}.","Your earth element keeps you grounded while others drift, and people will lean on that.","Earth signs build things that last, and {period} you lay another solid brick.","Your steady nature turns ideas into results {period}.","Roots grow deep before branches reach high, and your earth element knows this well.","Stay close to your routines {period}; they are quietly carrying you forward."],"air":["Your air element fills your mind with ideas {period}, so write the best ones down.","As an air sign, conversation is your magic, and a single chat could change your direction.","Air signs move fast, and {period} your quick thinking keeps you a step ahead.","Your curiosity is your gift {period}; ask the question nobody else is asking.","Ideas travel on the wind for you {period}, so share them freely.","Your light, airy spirit helps you rise above small worries {period}."],"water":["As a water sign, your intuition runs deep {period}, so trust your gut.","Your water element makes you a natural healer, and someone close needs your gentle touch.","Water signs feel the tides before others see them, and {period} your instincts are sharp.","Your emotional depth is a strength {period}, not a weakness.","Like water finding its way, you will find the path around any obstacle {period}.","Your dreams carry messages {period}, so pay attention to what lingers after you wake."]},"headlines":{"high":["Doors open where you knock","Your light is hard to miss","Luck walks a step behind you","A season of bright returns","Momentum is yours to ride","The stars say go","Everything clicks into place","A golden thread runs through it all","Bold moves pay off","Your timing is perfect"],"mid":["Steady hands, steady heart","Slow and sure wins this round","Balance is your superpower","Small steps, real progress","Listen before you leap","A calm current carries you","Plant seeds, then be patient","The middle path is the right one","Quiet work, lasting rewards","Trust the process"],"low":["Rest is part of the plan","Gentle with yourself","Clouds pass, stars remain","Regroup, then rise","A pause before the leap","Look inward for answers","Patience is your shield","Let the dust settle","Soft focus, clear heart","Tomorrow's strength starts here"]},"areas":{"love":{"high":["Romance sparkles {period}; a warm word or a lingering look means more than you think.","Hearts open easily {period}, so say what you feel.","If you are attached, closeness deepens; if you are single, someone new notices your glow.","Love flows freely {period}, and kindness comes back to you twice over.","A heartfelt conversation brings you closer to someone special.","Your charm is irresistible {period}, so let yourself be seen.","Venus smiles on you {period}; plan something sweet.","An old bond warms up again in a lovely way."],"mid":["Love is steady {period}; small gestures matter more than grand ones.","Listen as much as you speak, and your relationships will thank you.","A quiet evening with someone you care about recharges you both.","Keep your heart open but your expectations gentle {period}.","Friendship is the soil where love grows {period}.","Be patient with a loved one who is finding their words.","A simple message to someone you miss goes a long way.","Romance is calm {period}, which is its own kind of beautiful."],"low":["Emotions may run a little high {period}; take a breath before you reply.","Give love room to breathe; not every question needs an answer right now.","Focus on loving yourself first {period}, and the rest will follow.","A misunderstanding clears up if you stay kind and curious.","Matters of the heart move slowly {period}; that is perfectly fine.","Avoid reading too much into silence; it is not always a message.","Lean on friends rather than forcing romance {period}.","Healing old hurts makes room for new joy."]},"career":{"high":["Your work shines {period}; ask for the opportunity you want.","Ideas flow easily, and the right people are listening.","A project gains real momentum {period}, so keep pushing.","Recognition is coming your way for effort you thought went unseen.","Leadership suits you {period}; take the first step and others will follow.","A new opening appears, and you are ready for it.","Your focus is laser sharp {period}, so tackle the hardest task first.","Collaboration brings out your very best work."],"mid":["Steady progress beats a sprint {period}; keep your rhythm.","Tie up loose ends before starting something new.","A helpful colleague or mentor offers a useful tip.","Organize your goals {period} and the path becomes clearer.","Your reliability is noticed, even if no one says so yet.","Learning a new skill pays off sooner than you expect.","Keep your plans flexible; a small change may improve them.","Slow, thoughtful work earns lasting respect {period}."],"low":["Work may feel slow {period}; use the time to plan rather than push.","Double-check the details before you hit send.","Avoid big decisions while things are uncertain; clarity is coming.","If you feel stuck, change your surroundings for a fresh view.","Protect your time; not every request needs a yes {period}.","A setback is just a detour, not a dead end.","Rest your mind and the answer will appear on its own.","Patience now prevents frustration later."]},"money":{"high":["Fortune favors you {period}; a small win or a welcome surprise is likely.","Smart choices with money pay off nicely.","A chance to earn a little extra appears {period}.","Your instincts about value are spot on, so trust them.","Abundance flows when you share it, so a little generosity comes back.","Good news about finances lifts your spirits.","A wise purchase brings long-term joy.","Your careful planning starts to show real results {period}."],"mid":["Money is stable {period}; keep things simple and sensible.","Review your budget and you may find a pleasant surprise.","Save a little now and you will thank yourself later.","Spend on experiences rather than things {period}.","A practical approach to money keeps your mind at ease.","Wait a day before any big purchase.","Small savings add up faster than you think.","Value what you already have {period}."],"low":["Hold on to your wallet {period}; impulse buys can wait.","Read the fine print before agreeing to anything.","This is a time to save rather than spend.","Avoid lending money you cannot afford to lose {period}.","A small expense may pop up, so keep a little in reserve.","Focus on what you can control, not on what you cannot.","Simplify your spending and your stress fades.","Patience protects your resources {period}."]},"health":{"high":["Your energy is vibrant {period}; move your body and enjoy it.","You feel strong and centered, so take on a new challenge.","Fresh air and sunshine supercharge your mood.","A healthy habit is easy to start {period}.","Your body and mind are in harmony, so celebrate it.","Sleep comes easily and leaves you refreshed.","Dancing, walking or stretching brings you real joy {period}.","Your glow is coming from the inside out."],"mid":["Balance is key {period}; mix activity with rest.","Drink plenty of water and keep meals colorful.","A short walk clears your head better than coffee.","Listen to what your body is asking for {period}.","Stretch in the morning to set a calm tone.","A little less screen time brings better rest.","Deep breaths help you stay centered when things get busy.","Consistency matters more than intensity {period}."],"low":["Your energy may dip {period}; rest without guilt.","Slow down and give yourself time to recharge.","Early nights work wonders for your mood.","Gentle movement beats heavy exertion {period}.","Nourish yourself with warm, simple meals.","Take breaks often and protect your peace.","Stress melts with a quiet moment and a deep breath.","Be kind to yourself; recovery is progress too."]}},"advice":["Remember: the stars guide, but you steer.","Trust yourself; you know more than you think.","Say yes to one thing that scares you a little.","Kindness is the strongest magic you have.","Write down one wish and let the universe read it.","Let go of what you cannot control and watch what you can grow.","Your intuition is the quiet voice worth listening to.","Celebrate a small win before chasing the next one.","Make space for joy; it rarely knocks twice.","A grateful heart attracts good fortune.","Look up tonight; the sky has something to tell you.","Speak your truth gently and it will be heard.","Every ending carries the seed of a new beginning.","Be the light you are hoping to find.","Rest is not a reward; it is part of the journey.","When in doubt, choose the path that makes you grow."],"colors":["Gold","Silver","Midnight blue","Emerald","Rose","Lavender","Coral","Turquoise","Ivory","Crimson","Amber","Sage green","Violet","Peach","Sky blue","Plum"],"times":["Early morning","Mid-morning","Around noon","Early afternoon","Late afternoon","Sunset","Evening","Late night"]};
+  const $ = s => document.querySelector("#demo " + s);
+  const signs = $(".signs"), picked = $(".picked"), orb = $(".orb"), canvas = $("canvas");
+  const hint = $(".hint"), card = $(".card"), again = $(".again"), g = canvas.getContext("2d");
+  const any = list => list[Math.floor(Math.random() * list.length)];
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const today = line => { const t = line.replace(/\{period\}/g, "today"); return t[0].toUpperCase() + t.slice(1); };
+  const REVEAL = 1500, BURST = .45, GOLD = "242,197,107", VIOLET = "156,124,255";
+  let sign, glyph, start = 0, burst = false, sparks = [], sound, visible = true, frame = 0;
+
+  // ---- Drawing ----
+  const stars = Array.from({ length: 16 }, (_, i) => {
+    const r = n => { const x = Math.sin(i * 12.9898 + n * 78.233) * 43758.5453; return x - Math.floor(x); };
+    return { a: Math.PI * 2 * (i + .2 + .6 * r(1)) / 16, d: 1.6 + 1.4 * r(2), s: 3 + 5 * r(3), v: 1 + Math.floor(3 * r(4)), p: 6.28 * r(5) };
+  });
+  function star(x, y, s, color) {
+    const i = s * .28;
+    g.fillStyle = color;
+    g.beginPath();
+    [[0, -s], [i, -i], [s, 0], [i, i], [0, s], [-i, i], [-s, 0], [-i, -i]].forEach(([a, b], n) => n ? g.lineTo(x + a, y + b) : g.moveTo(x + a, y + b));
+    g.fill();
+  }
+  function radial(x, y, r, stops) {
+    const c = g.createRadialGradient(x, y, 0, x, y, r);
+    stops.forEach(([p, color]) => c.addColorStop(p, color));
+    return c;
+  }
+  function disc(x, y, r, fill) { g.fillStyle = fill; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); }
+  function draw(now) {
+    const dpr = Math.min(devicePixelRatio || 1, 2), w = canvas.clientWidth, h = canvas.clientHeight;
+    if (!w) return;
+    if (canvas.width !== Math.round(w * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
+    g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    g.clearRect(0, 0, w, h);
+    const cx = w / 2, cy = h / 2, size = Math.min(w, h), radius = size * .27, max = size / 2;
+    const idle = calm ? 1 : now / 6000 * Math.PI * 2;
+    const reveal = start ? Math.max(0, Math.min(1, (now - start) / REVEAL)) : 0;
+    const charge = Math.min(1, reveal / BURST), after = Math.max(0, (reveal - BURST) / (1 - BURST));
+    const pulse = .5 + .5 * Math.sin(idle * 2);
+    stars.forEach(t => {
+      const a = .25 + .75 * Math.abs(Math.sin(idle * t.v + t.p));
+      const x = Math.max(12, Math.min(w - 12, cx + Math.cos(t.a) * radius * t.d)), y = Math.max(12, Math.min(h - 12, cy + Math.sin(t.a) * radius * t.d));
+      star(x, y, t.s * (.7 + .3 * a), `rgba(${GOLD},${a * (1 - after)})`);
+    });
+    const alpha = 1 - after;
+    if (alpha > 0) {
+      const shake = charge > .5 && !after ? Math.sin(reveal * 180) * 2.5 * (charge - .5) * 2 : 0;
+      const scale = 1 + .12 * charge * charge + .35 * after, r = radius * scale;
+      const x = cx + shake, y = cy + Math.sin(idle) * 6 * (1 - charge);
+      const halo = Math.min(max, r * (1.7 + .15 * pulse + .4 * charge)), ha = alpha * (.35 + .15 * pulse + .5 * charge);
+      disc(x, y, halo, radial(x, y, halo, [[.35, `rgba(${VIOLET},${ha})`], [.7, `rgba(${GOLD},${ha / 4})`], [1, `rgba(${GOLD},0)`]]));
+      const mix = (a, b) => Math.round(a + (b - a) * charge);
+      const glass = g.createRadialGradient(x - r * .35, y - r * .4, 0, x - r * .35, y - r * .4, r * 1.6);
+      glass.addColorStop(0, `rgba(${mix(217, 255)},${mix(204, 241)},${mix(255, 201)},${alpha})`);
+      glass.addColorStop(.45, `rgba(106,76,214,${alpha})`);
+      glass.addColorStop(1, `rgba(30,20,74,${alpha})`);
+      disc(x, y, r, glass);
+      g.lineWidth = 2;
+      g.strokeStyle = `rgba(${GOLD},${alpha * (.6 + .4 * Math.max(pulse, charge))})`;
+      g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke();
+      g.save();
+      g.translate(x, y);
+      g.scale(r * .00105, r * .00105);
+      g.fillStyle = `rgba(${GOLD},${alpha * (.75 + .25 * Math.max(pulse, charge))})`;
+      g.fill(glyph);
+      g.restore();
+      disc(x - r * .5, y - r * .55, r * .09, `rgba(255,255,255,${.43 * alpha})`);
+    }
+    if (after > 0 && after < 1) {
+      const fade = 1 - after, f = .9 * fade * fade, r = radius + (max - radius) * after;
+      disc(cx, cy, r, radial(cx, cy, r, [[0, `rgba(255,255,255,${f})`], [.5, `rgba(${GOLD},${f / 2})`], [1, `rgba(${GOLD},0)`]]));
+      const out = 1 - fade * fade, travel = max - radius * .6 - 12;
+      sparks.forEach(s => {
+        const d = radius * .6 + travel * s.v * out;
+        star(cx + Math.cos(s.a) * d, cy + Math.sin(s.a) * d + 30 * after * after, s.s * (1 - .4 * after), `rgba(${s.w ? "255,255,255" : GOLD},${fade})`);
+      });
+    }
+    if (start && !burst && reveal >= BURST) { burst = true; chime(); }
+    if (start && reveal >= 1) finish();
+  }
+  function loop(now) {
+    frame = 0;
+    draw(now);
+    if (visible && !orb.hidden && (!calm || start)) run();
+  }
+  function run() { if (!frame) frame = requestAnimationFrame(loop); }
+
+  // ---- The sample reading ----
+  function chime() {
+    sound = sound || new Audio("assets/chime.mp3");
+    sound.currentTime = 0;
+    sound.play().catch(() => {});
+  }
+  function roll() { const r = Math.random() * 100; return r < 5 ? 1 : r < 20 ? 2 : r < 50 ? 3 : r < 82 ? 4 : 5; }
+  function add(parent, tag, text, cls) {
+    const e = document.createElement(tag);
+    if (text) e.textContent = text;
+    if (cls) e.className = cls;
+    parent.append(e);
+    return e;
+  }
+  function read() {
+    const [, name, , element, , lines] = sign;
+    let total = 0;
+    const areas = ["love", "career", "money", "health"].map(key => {
+      const n = roll();
+      total += n;
+      return [key[0].toUpperCase() + key.slice(1), n, today(any(app.areas[key][n >= 4 ? "high" : n === 3 ? "mid" : "low"]))];
+    });
+    const mood = total >= 15 ? "high" : total >= 11 ? "mid" : "low";
+    card.textContent = "";
+    add(card, "p", "Sample reading · " + name, "label");
+    add(card, "h3", any(app.headlines[mood]));
+    add(card, "p", today(any(app.elements[element])) + " " + today(any(lines)));
+    const list = add(card, "ul");
+    areas.forEach(([area, n, text]) => {
+      const li = add(list, "li"), b = add(li, "b", area), s = add(b, "span", "★".repeat(n));
+      s.setAttribute("role", "img");
+      s.setAttribute("aria-label", n + (n === 1 ? " star" : " stars") + " out of 5");
+      add(s, "i", "★".repeat(5 - n));
+      li.append(text);
+    });
+    const lucky = add(card, "dl", "", "lucky");
+    [["Lucky number", 1 + Math.floor(Math.random() * 99)], ["Lucky color", any(app.colors)], ["Best time", any(app.times)]].forEach(([t, d]) => {
+      const box = add(lucky, "div");
+      add(box, "dt", t);
+      add(box, "dd", String(d));
+    });
+    add(card, "p", any(app.advice), "advice");
+  }
+  function finish() {
+    start = 0;
+    read();
+    orb.hidden = hint.hidden = true;
+    card.hidden = again.hidden = false;
+    card.classList.add("on");
+    card.focus({ preventScroll: true });
+  }
+  function reset() {
+    start = 0;
+    burst = false;
+    card.hidden = again.hidden = true;
+    card.classList.remove("on");
+    orb.hidden = hint.hidden = false;
+    run();
+  }
+  function pick(next) {
+    sign = next;
+    glyph = new Path2D(sign[4]);
+    [...signs.querySelectorAll("button")].forEach((b, i) => b.setAttribute("aria-pressed", String(app.signs[i] === sign)));
+    picked.textContent = sign[1];
+    add(picked, "small", sign[2]);
+    reset();
+  }
+  app.signs.forEach(s => {
+    const b = add(signs, "button");
+    b.type = "button";
+    b.title = s[1];
+    b.setAttribute("aria-label", s[1] + ", " + s[2]);
+    b.innerHTML = `<svg viewBox="-480 -480 960 960" aria-hidden="true"><path d="${s[4]}"/></svg>`;
+    b.addEventListener("click", () => pick(s));
+  });
+  orb.addEventListener("click", () => {
+    if (start) return;
+    sparks = Array.from({ length: 48 }, () => ({ a: Math.random() * 6.283, v: .35 + .65 * Math.random(), s: 3 + 7 * Math.random(), w: Math.random() < .25 }));
+    if (calm) { chime(); finish(); return; }
+    start = performance.now();
+    run();
+  });
+  again.addEventListener("click", () => { reset(); signs.querySelector("[aria-pressed=true]").focus({ preventScroll: true }); $(".signs").scrollIntoView({ block: "nearest" }); });
+  // Rest while it's off screen
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible) run(); }).observe(orb);
+  addEventListener("resize", run);
+
+  // Start with the sign of the season
+  const d = new Date(), md = (d.getMonth() + 1) * 100 + d.getDate();
+  const starts = [321, 420, 521, 621, 723, 823, 923, 1023, 1122, 1222, 120, 219];
+  let now = 9;
+  starts.forEach((s, i) => { const next = starts[(i + 1) % 12]; if (s < next ? md >= s && md < next : md >= s || md < next) now = i; });
+  pick(app.signs[now]);
+
+})();
+</script>
+
+</body>
+</html>
