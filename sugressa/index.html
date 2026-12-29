@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sugressa: a simple, private blood sugar log</title>
+<meta name="description" content="Log blood sugar in seconds in mg/dL or mmol/L, scan your meter with the camera, see your trends and share a PDF report with your doctor. No account, and your readings are never sent to us. For Android.">
+<link rel="canonical" href="https://soluntion.com/sugressa/">
+<link rel="icon" type="image/webp" href="assets/icon.webp">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sugressa: a simple, private blood sugar log">
+<meta property="og:description" content="Log blood sugar in seconds in mg/dL or mmol/L, scan your meter with the camera, see your trends and share a PDF report with your doctor. No account, and your readings are never sent to us.">
+<meta property="og:url" content="https://soluntion.com/sugressa/">
+<meta property="og:image" content="https://soluntion.com/sugressa/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#101a29">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sugressa","alternateName":"Glycora","applicationCategory":"HealthApplication","operatingSystem":"Android 8.0 or later","url":"https://soluntion.com/sugressa/","image":"https://soluntion.com/sugressa/assets/share.jpg","description":"Log blood sugar in seconds in mg/dL or mmol/L, scan your meter with the camera, see your trends and share a PDF report with your doctor. No account, and your readings are never sent to us.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Soluntion Labs","url":"https://soluntion.com/"}}
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #101a29; --deep: #0a121e; --line: #2b3c54;
+    --fg: #f1f6fd; --muted: #a9bad0; --accent: #8cc4ff; --link: #8cc4ff; --green: #7fd08a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.6; -webkit-font-smoothing: antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--link); }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header.site { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+  .brand img { display: block; height: 42px; width: auto; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: .95rem; }
+  nav a:hover { color: var(--fg); }
+
+  h1 { font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.06; letter-spacing: -.03em; margin: 22px 0 18px; text-wrap: balance; }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.2; letter-spacing: -.02em; margin: 0 0 10px; text-wrap: balance; }
+  h3 { font-size: 1.08rem; margin: 0 0 6px; }
+  p { margin: 0; }
+  .sub { color: var(--muted); max-width: 62ch; margin-bottom: 30px; }
+  section { padding: 72px 0; scroll-margin-top: 10px; }
+  section.deep { background: var(--deep); }
+
+  .hero { padding: 40px 0 80px; }
+  .hero .wrap { display: grid; gap: 48px; align-items: center; }
+  .app-name { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 1.25rem; }
+  .app-name img { width: 60px; height: 60px; border-radius: 15px; }
+  .lede { color: var(--muted); font-size: 1.18rem; max-width: 46ch; }
+  .stores { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 26px 0 8px; }
+  .stores a { line-height: 0; }
+  .stores .play img { height: 75px; width: auto; margin-left: -10px; }
+  .soon { position: relative; line-height: 0; margin-left: 4px; }
+  .soon img { height: 50px; width: auto; opacity: .4; filter: grayscale(1); }
+  .soon em { position: absolute; top: -9px; right: -8px; background: var(--green); color: #0a121e; font-family: inherit; font-size: .66rem; line-height: 1; font-weight: 700; font-style: normal; letter-spacing: .05em; text-transform: uppercase; padding: 4px 7px; border-radius: 999px; white-space: nowrap; }
+  .fine { color: var(--muted); font-size: .92rem; }
+
+  /* The app's Add reading screen, with a number pad that really types. */
+  .demo { width: 100%; max-width: 360px; margin: 0 auto; }
+  .entry { background: #eaf2fb; color: #111; border-radius: 26px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,.45); padding-bottom: 16px; }
+  .entry :focus-visible { outline-color: #0d47a1; outline-offset: 2px; }
+  .entry button { font: inherit; color: inherit; border: 0; cursor: pointer; touch-action: manipulation; }
+  .entry .bar { background: #1565c0; color: #fff; font-weight: 600; font-size: 1.1rem; padding: 16px 20px; }
+  .readout { background: #fff; border: 1px solid #b9cfea; border-radius: 14px; margin: 14px; padding: 10px 12px 12px; text-align: center; }
+  .readout .line { display: flex; justify-content: center; align-items: baseline; gap: 6px; }
+  .value { font-size: 2.5rem; line-height: 1.2; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .entry .unit { background: none; color: #1565c0; font-weight: 600; padding: 10px 6px; }
+  .status { min-height: 38px; display: flex; align-items: center; justify-content: center; font-size: .92rem; color: #2f3b4a; }
+  .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin: 0 14px; }
+  .pad button { background: #c8dcf5; border-radius: 12px; height: 46px; font-size: 1.3rem; font-weight: 500; }
+  .pad button:active { background: #a9c8ec; }
+  .pad.whole .point { visibility: hidden; }
+  .entry .save { display: block; width: calc(100% - 28px); margin: 9px 14px 0; height: 46px; border-radius: 12px; background: #1565c0; color: #fff; font-weight: 600; }
+  .entry .save:disabled { background: #c3cedb; color: #4a5665; cursor: default; }
+  .ask { font-size: .9rem; font-weight: 600; margin: 14px 14px 8px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 7px; margin: 0 14px; }
+  .tags button { background: transparent; border: 1px solid #4f6e94; border-radius: 9px; padding: 7px 11px; font-size: .88rem; }
+  .tags button[aria-pressed="true"] { background: #bdd6f3; border-color: #bdd6f3; font-weight: 600; }
+  .message { margin: 0 14px; font-size: .92rem; line-height: 1.5; }
+  .message > :first-child { display: block; margin-top: 14px; }
+  .chip { display: inline-block; border-radius: 9px; padding: 6px 14px; font-weight: 600; color: #fff; background: var(--c); }
+  .chip.dark { color: #111; }
+  .demo > .fine { text-align: center; margin-top: 14px; }
+
+  .cats { width: 100%; }
+  .cats tbody th { position: relative; padding-left: 24px; }
+  .cats i { position: absolute; left: 0; top: 1.05em; width: 12px; height: 12px; border-radius: 50%; background: var(--c); border: 1px solid rgba(255,255,255,.35); }
+  .paper { border-radius: 10px !important; max-width: 400px !important; }
+
+  .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 28px; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: block; font-size: 1.5rem; font-weight: 700; color: var(--accent); margin-bottom: 4px; }
+  .steps p, .feats p, .rules p { color: var(--muted); }
+
+  .split { display: grid; gap: 36px; align-items: center; }
+  .split img { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border-radius: 26px; border: 1px solid var(--line); }
+  .feats { display: grid; gap: 20px; }
+
+  .shots { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 14px; }
+  .shots figure { margin: 0; flex: 0 0 min(230px, 66vw); scroll-snap-align: start; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 26px; border: 1px solid var(--line); }
+  .shots figcaption { color: var(--muted); margin-top: 12px; font-size: .95rem; line-height: 1.45; }
+
+  .table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
+  th, td { text-align: left; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { color: var(--muted); font-weight: 600; font-size: .9rem; }
+  tbody th { font-weight: 600; }
+  td small, th small { display: block; color: var(--muted); font-size: .86rem; }
+  th small { font-weight: 400; }
+  .yes { color: var(--green); font-weight: 700; } .no { color: var(--muted); }
+  .pricing { display: grid; gap: 40px; }
+  .plain { margin: 26px 0 0; padding-left: 20px; color: var(--muted); max-width: 68ch; }
+  .plain li { padding: 4px 0; }
+  .plain strong { color: var(--fg); }
+
+  .rules { display: grid; gap: 24px; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; padding: 16px 0; }
+  summary:hover { color: var(--link); }
+  details p { color: var(--muted); max-width: 68ch; padding: 0 0 18px; }
+  .mail { font-weight: 600; }
+
+  .last { text-align: center; }
+  .last .stores { justify-content: center; }
+  footer.site { border-top: 1px solid var(--line); padding: 28px 0 56px; color: var(--muted); font-size: .88rem; }
+  footer.site .links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  footer.site a { color: var(--muted); }
+  footer.site p { margin-top: 14px; max-width: 78ch; }
+
+  @media (min-width: 760px) {
+    .hero .wrap { grid-template-columns: 1.15fr .85fr; }
+    .steps, .rules { grid-template-columns: repeat(3, 1fr); }
+    .split { grid-template-columns: .8fr 1.2fr; }
+    .split.flip { grid-template-columns: 1.2fr .8fr; }
+    .split.flip > :first-child { order: 2; }
+    .pricing { grid-template-columns: 1.1fr .9fr; gap: 56px; }
+  }
+  @media (min-width: 1040px) { .shots figure { flex: 1 1 0; } }
+  @media (max-width: 560px) {
+    nav a { margin-left: 14px; } nav a.opt { display: none; }
+    .brand img { height: 32px; }
+    section { padding: 54px 0; }
+    .hero { padding: 20px 0 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="site wrap">
+  <a class="brand" href="/"><img src="../assets/brand/soluntion-logo-dark.svg" alt="Soluntion Labs" width="231" height="42"></a>
+  <nav>
+    <a class="opt" href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#help">Help</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="app-name"><img src="assets/icon.webp" alt="" width="60" height="60">Sugressa</div>
+        <h1>Log your blood sugar in seconds</h1>
+        <p class="lede">Type the number from your meter, or scan its display. Sugressa keeps every reading, compares it with your own target range, and makes a clear report for your doctor.</p>
+        <div class="stores">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.soluntion.glycora"><img src="../assets/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
+          <span class="soon" role="img" aria-label="App Store version coming soon"><img src="../assets/app-store-badge.svg" alt="" width="150" height="50"><em>Coming soon</em></span>
+        </div>
+        <p class="fine">Free for Android, with no account. In 36 languages.</p>
+      </div>
+      <div class="demo">
+        <noscript><style>.entry, .try { display: none; }</style><img src="assets/screen-entry.webp" width="640" height="1249" style="width:78%;height:auto;margin:0 auto;display:block;border-radius:26px" alt="Sugressa’s Add reading screen with a number pad and meal tags"></noscript>
+        <div class="entry" role="group" aria-label="Try the number pad from the app">
+          <div class="bar">Add reading</div>
+          <div class="readout">
+            <div class="line"><output class="value" aria-label="Glucose">118</output><button type="button" class="unit"></button></div>
+            <div class="status" aria-live="polite"></div>
+          </div>
+          <div class="pad"></div>
+          <button type="button" class="save">Save</button>
+          <p class="ask" id="ask">When did you take it?</p>
+          <div class="tags" role="group" aria-labelledby="ask"></div>
+          <div class="message" aria-live="polite"></div>
+        </div>
+        <p class="fine try">Try it: type a number, tap the unit or pick a meal tag. Nothing here is saved or sent.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep" id="how">
+    <div class="wrap">
+      <h2>From meter to logbook in three steps</h2>
+      <p class="sub">You test with your own blood glucose meter. Sugressa does the writing down.</p>
+      <ol class="steps">
+        <li><h3>Check your blood sugar</h3><p>Use your own meter and test strips, as you normally do. Sugressa works alongside any meter that shows mg/dL or mmol/L.</p></li>
+        <li><h3>Log it</h3><p>Type the number and tag it: fasting, before or after a meal, bedtime or other. Or take a photo of the meter’s display, and check the number Sugressa fills in.</p></li>
+        <li><h3>See how you’re doing</h3><p>Today, week, month and year views show your average, your range and how many readings were in range. Tap any day to see every reading.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <img src="assets/screen-today.webp" width="640" height="1249" loading="lazy" alt="Sugressa’s Today screen with the day’s average, a Fasting and bedtime card and a bar chart of three readings over the target range">
+      <div>
+        <h2>A steady routine, without the nagging</h2>
+        <p class="sub">Checks at the same times each day are easier to compare. Sugressa helps you keep the habit.</p>
+        <div class="feats">
+          <div><h3>Reminders that know when to stay quiet</h3><p>Pick a morning and an evening time. You’re only reminded if you haven’t logged a reading yet.</p></div>
+          <div><h3>After-meal check</h3><p>Log a reading before you eat, and Sugressa can remind you to check again about two hours later.</p></div>
+          <div><h3>Sunday summary</h3><p>A short recap of your week: your average, and how it compares with the week before.</p></div>
+          <div><h3>Home screen widget</h3><p>Your latest reading, with a button to add the next one.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep">
+    <div class="wrap split flip">
+      <img class="paper" src="assets/report.webp" width="900" height="1274" loading="lazy" alt="First page of a sample blood sugar report with averages by meal, readings by category, a daily average chart and a table of readings">
+      <div>
+        <h2>A report your doctor can read at a glance</h2>
+        <p class="sub">Turn your readings into a clean PDF, then email it, message it or print it before your appointment.</p>
+        <div class="feats">
+          <div><h3>Averages by meal</h3><p>Overall, fasting, before and after meals, and bedtime, with how many were in range.</p></div>
+          <div><h3>A daily chart</h3><p>Your average for each day, against your target range.</p></div>
+          <div><h3>Every reading</h3><p>Date, time, meal tag, category and your notes, such as “before coffee”.</p></div>
+          <div><h3>The period you need</h3><p>The last 7, 30 or 90 days, or everything. A CSV file for spreadsheets is there too.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="targets">
+    <div class="wrap">
+      <h2>Your targets, not just anyone’s</h2>
+      <p class="sub">Sugressa compares each reading with the target for its meal tag. It starts with American Diabetes Association guidance for most adults with diabetes, and you can change the targets to the ones your care team gave you.</p>
+      <div class="pricing">
+        <div class="table"><table>
+          <caption>Starting target ranges</caption>
+          <thead><tr><th scope="col">Meal tag</th><th scope="col">mg/dL</th><th scope="col">mmol/L</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fasting, before meal</th><td>80–130</td><td>4.4–7.2</td></tr>
+            <tr><th scope="row">After meal<small>1–2 hours after eating</small></th><td>70–180</td><td>3.9–10.0</td></tr>
+            <tr><th scope="row">Bedtime, other</th><td>80–180</td><td>4.4–10.0</td></tr>
+          </tbody>
+        </table></div>
+        <div class="table"><table class="cats">
+          <caption>How each reading is labeled</caption>
+          <thead><tr><th scope="col">Label</th><th scope="col">mg/dL</th><th scope="col">mmol/L</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><i style="--c:#6a1b9a"></i>Very high</th><td>Above 250</td><td>Above 13.9</td></tr>
+            <tr><th scope="row"><i style="--c:#ef6c00"></i>Above target</th><td colspan="2">Over your target, up to very high</td></tr>
+            <tr><th scope="row"><i style="--c:#2e7d32"></i>In range</th><td colspan="2">Within your target</td></tr>
+            <tr><th scope="row"><i style="--c:#f9a825"></i>Below target</th><td colspan="2">Under your target, but not low</td></tr>
+            <tr><th scope="row"><i style="--c:#e53935"></i>Low</th><td>Below 70</td><td>Below 3.9</td></tr>
+            <tr><th scope="row"><i style="--c:#b71c1c"></i>Very low</th><td>Below 54</td><td>Below 3.0</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <ul class="plain">
+        <li>Labels are for information. One reading isn’t a diagnosis, and <strong>your care team may set different targets for you</strong>.</li>
+        <li>The limits for low, very low and very high are fixed. After you save one of these, the app shows what to do next and when to get medical help.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="deep">
+    <div class="wrap">
+      <h2>Inside the app</h2>
+      <p class="sub">Large, clear numbers, in light and dark. These are Android screens with sample readings.</p>
+      <div class="shots" tabindex="0" role="region" aria-label="App screenshots">
+        <figure><img src="assets/screen-entry.webp" width="640" height="1249" loading="lazy" alt="Add reading screen showing 118 mg/dL with a green In range label, a number pad, a Save button and meal tags"><figcaption>Type the number and tag it</figcaption></figure>
+        <figure><img src="assets/screen-today.webp" width="640" height="1249" loading="lazy" alt="Today screen with an average of 125 mg/dL and a Fasting and bedtime card"><figcaption>Your day so far</figcaption></figure>
+        <figure><img src="assets/screen-week.webp" width="640" height="1249" loading="lazy" alt="Week view with low to high ranges for each day over the target range, and a Report button"><figcaption>Your week, with a report one tap away</figcaption></figure>
+        <figure><img src="assets/screen-dark.webp" width="640" height="1249" loading="lazy" alt="The Today screen in the dark theme"><figcaption>Easy on the eyes at night</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Free, with one optional purchase</h2>
+      <p class="sub">Every feature is included in the free app, which shows ads. Pay once to remove them. There is no subscription.</p>
+      <div class="pricing">
+        <div class="table"><table>
+          <caption>What’s included</caption>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Ads removed</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Unlimited readings, meal tags and notes</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Camera scan</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Your own targets, and week, month and year charts</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Reminders, weekly summary and widget</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Doctor report (PDF) and CSV export</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Ads</th><td>Yes</td><td class="yes">None</td></tr>
+          </tbody>
+        </table></div>
+        <div class="table"><table>
+          <caption>Remove ads, in US dollars</caption>
+          <thead><tr><th scope="col">Purchase</th><th scope="col">Android</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">One time</th><td>$4.99</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <ul class="plain">
+        <li>Google Play shows the price in your currency, and it can differ by country. The app always has the current one.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="deep" id="privacy">
+    <div class="wrap">
+      <h2>Your readings are yours</h2>
+      <p class="sub">Health numbers are personal, so Sugressa is built to keep them with you.</p>
+      <div class="rules">
+        <div><h3>Kept on your phone</h3><p>Sugressa has no server, and we never see your readings. They leave your phone only when you share them, or in your phone’s own backup if you use one.</p></div>
+        <div><h3>No account, no photo kept</h3><p>There’s nothing to sign up for. A photo of your meter is read on your phone and then discarded.</p></div>
+        <div><h3>Ads never see your readings</h3><p>The free version shows Google AdMob ads, which may use your advertising ID, but never your readings. <a href="/glycora-privacy/">Read the privacy policy</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="help">
+    <div class="wrap">
+      <h2>Questions and help</h2>
+      <p class="sub">Can’t find your answer? Write to <a class="mail" href="mailto:support@soluntion.com?subject=Sugressa">support@soluntion.com</a>. We can help with the app, but not with medical questions.</p>
+        <details><summary>Does Sugressa measure my blood sugar?</summary><p>No. A phone can’t do that. You test with your own blood glucose meter, and Sugressa keeps the readings, shows your trends and reminds you.</p></details>
+        <details><summary>Is Sugressa free?</summary><p>Yes. Every feature is free, with ads. A one-time purchase removes the ads for good. There is no subscription.</p></details>
+        <details><summary>Is there an iPhone version?</summary><p>Not yet. It’s coming soon to the App Store.</p></details>
+        <details><summary>Can I switch between mg/dL and mmol/L?</summary><p>Yes, at any time. Tap the unit next to the number when you add a reading, or change it in Settings. Your saved readings are shown in the new unit too.</p></details>
+        <details><summary>How does the camera scan work?</summary><p>Tap the camera button and take a photo of your meter’s display. Sugressa reads the number on your phone and fills it in. Always check it against the meter before you save. If it can’t read it, fill the photo with the display, hold the phone straight and avoid glare.</p></details>
+        <details><summary>Can I log insulin, carbs or medication?</summary><p>There are no separate fields for those. You can write them in the note on a reading, and notes are included in the PDF report and the CSV file. Sugressa doesn’t suggest insulin doses.</p></details>
+        <details><summary>How do I send my readings to my doctor?</summary><p>In Readings, tap Report, choose the last 7, 30 or 90 days or all readings, and share the PDF by email, message or print. You can also export every reading as a CSV file from Settings, which opens in any spreadsheet.</p></details>
+        <details><summary>Can I add a reading I took earlier?</summary><p>Yes. Tap Change next to the date and time before you save. You can also edit or delete any reading later.</p></details>
+        <details><summary>I have a new phone. What happens to my readings?</summary><p>Sugressa has no account, so readings move only with your phone’s own backup. They can be part of your Google backup if it’s turned on. Before you switch, export a CSV or a PDF so you have a copy. Sugressa can’t import those files back.</p></details>
+        <details><summary>I bought Remove ads. How do I get it back?</summary><p>Open Settings in Sugressa and tap Restore purchase, signed in to the same Google account you bought it with.</p></details>
+        <details><summary>How do I get a refund?</summary><p>Ask through Google Play, which decides on refunds.</p></details>
+        <details><summary>Is this the app that was called Glycora?</summary><p>Yes. Glycora was renamed Sugressa in December 2026. It’s the same app, and updating keeps your readings.</p></details>
+    </div>
+  </section>
+
+  <section class="deep last">
+    <div class="wrap">
+      <h2>Start with your next reading</h2>
+      <div class="stores">
+          <a class="play" href="https://play.google.com/store/apps/details?id=com.soluntion.glycora"><img src="../assets/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
+          <span class="soon" role="img" aria-label="App Store version coming soon"><img src="../assets/app-store-badge.svg" alt="" width="150" height="50"><em>Coming soon</em></span>
+        </div>
+      <p class="fine">Free to install, with ads and an optional one-time purchase. Needs Android 8 or later.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="links">
+      <a href="/">All our apps</a>
+      <a href="/glycora-privacy/">Privacy policy</a>
+      <a href="mailto:support@soluntion.com?subject=Sugressa">Contact</a>
+    </div>
+    <p>Sugressa is a logbook for readings you take with your own meter. It isn’t a medical device, doesn’t measure blood sugar and doesn’t give medical advice or insulin doses. Follow your care plan and talk to your doctor about your readings. If you have a very low or very high reading, or feel unwell, get medical help.</p>
+    <p>&copy; 2026 Soluntion Labs. Sugressa isn’t affiliated with the American Diabetes Association. Google Play and the Google Play logo are trademarks of Google LLC. Apple and the App Store are trademarks of Apple Inc.</p>
+  </div>
+</footer>
+
+<script>
+// The app's Add reading screen, with the same typing rules, starting targets, labels and messages.
+(() => {
+  const $ = s => document.querySelector(s), el = (tag, props) => Object.assign(document.createElement(tag), props);
+  const PER_MMOL = 18.016, value = $(".value"), unitKey = $(".unit"), status = $(".status"), pad = $(".pad"), tags = $(".tags"), message = $(".message"), save = $(".save");
+  let mmol = false, typed = "118", tag = "Before meal", fresh = true, switchedFrom = null, switchedTo = null;
+
+  const show = mg => mmol ? (Math.round(mg / PER_MMOL * 10) / 10).toFixed(1) : String(mg);
+  const unit = () => mmol ? "mmol/L" : "mg/dL";
+  const mgdl = () => !typed || typed.endsWith(".") ? -1 : Math.round(mmol ? typed * PER_MMOL : +typed);
+  const valid = () => mgdl() >= 0 && +typed >= +show(20) && +typed <= +show(600);
+  const label = mg => {
+    const low = tag === "After meal" ? 70 : 80, high = tag === "Fasting" || tag === "Before meal" ? 130 : 180;
+    return mg < 54 ? ["Very low", "#b71c1c"] : mg < 70 ? ["Low", "#e53935"] : mg > 250 ? ["Very high", "#6a1b9a"]
+      : mg < low ? ["Below target", "#f9a825", 1] : mg > high ? ["Above target", "#ef6c00", 1] : ["In range", "#2e7d32"];
+  };
+  const press = key => {
+    if (fresh) { typed = ""; fresh = false; }
+    const point = typed.indexOf(".");
+    if (key === ".") { if (!mmol || point >= 0 || !typed) return; }
+    else if (key === "0" && !typed) return;
+    else if (!mmol ? typed.length >= 3 : point >= 0 ? typed.length - point > 1 : typed.length >= 2) return;
+    typed += key;
+  };
+  const draw = () => {
+    const mg = mgdl(), ok = valid();
+    value.textContent = typed || "--";
+    unitKey.textContent = unit() + " ⇄";
+    unitKey.setAttribute("aria-label", unit() + ", switch to " + (mmol ? "mg/dL" : "mmol/L"));
+    pad.classList.toggle("whole", !mmol);
+    for (const b of tags.children) b.setAttribute("aria-pressed", b.textContent === tag);
+    save.disabled = !ok;
+    message.textContent = "";
+    status.textContent = "";
+    if (ok) {
+      const [text, color, dark] = label(mg), chip = el("span", { className: dark ? "chip dark" : "chip", textContent: text });
+      chip.style.setProperty("--c", color);
+      status.append(chip);
+    } else if (!typed) status.textContent = "Type the number from your meter";
+    else if (mg >= 0 && (mmol ? typed.includes(".") || mg > 600 : typed.length === 3)) status.textContent = `Enter a value from ${show(20)} to ${show(600)} ${unit()}`;
+  };
+
+  for (const k of ["1", "2", "3", "4", "5", "6", "7", "8", "9", ".", "0", "⌫"]) {
+    const b = el("button", { type: "button", textContent: k });
+    if (k === ".") { b.className = "point"; b.setAttribute("aria-label", "Decimal point"); }
+    if (k === "⌫") b.setAttribute("aria-label", "Delete last digit");
+    b.addEventListener("click", () => { if (k === "⌫") { fresh = false; typed = typed.slice(0, -1); } else press(k); draw(); });
+    pad.append(b);
+  }
+  for (const t of ["Fasting", "Before meal", "After meal", "Bedtime", "Other"]) {
+    const b = el("button", { type: "button", textContent: t });
+    b.addEventListener("click", () => { tag = t; draw(); });
+    tags.append(b);
+  }
+  unitKey.addEventListener("click", () => {
+    const was = typed, mg = mgdl(), ok = valid();
+    mmol = !mmol;
+    typed = switchedFrom !== null && was === switchedTo ? switchedFrom : ok ? show(mg) : "";
+    switchedFrom = was; switchedTo = typed;
+    draw();
+  });
+  save.addEventListener("click", () => {
+    const text = label(mgdl())[0], say = {
+      "Low": ["Low blood sugar", `Treat it now: have 15 g of fast-acting carbohydrate, such as 4 glucose tablets or half a cup of juice. Check again after 15 minutes and repeat until you are above ${show(70)} ${unit()}. Then eat a snack or meal. Follow your care plan.`],
+      "Very low": ["Very low blood sugar", "Treat it now with 15 g of fast-acting carbohydrate and check again in 15 minutes. If you can’t safely eat or drink, feel confused, or don’t improve, someone should give glucagon if you have it and call emergency services."],
+      "Very high": ["Very high blood sugar", `This reading is above ${show(250)} ${unit()}. Wash your hands and check again, drink water, and follow your care plan. If you use insulin, check for ketones. If it stays high, or you vomit, have stomach pain, feel very sleepy or have trouble breathing, get medical help right away.`],
+    }[text];
+    message.textContent = "";
+    if (say) message.append(el("strong", { textContent: say[0] }), el("p", { textContent: say[1] }));
+    else message.append(el("p", { textContent: "In the app, this reading would now be on your Today screen." }));
+  });
+  draw();
+})();
+</script>
+
+</body>
+</html>
