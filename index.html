@@ -147,15 +147,15 @@
   .app li { padding: 4px 0 4px 26px; position: relative; }
   .app li::before { content: "\2713"; position: absolute; left: 0; color: var(--green); font-weight: 700; }
   .app-foot { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 18px; }
-  .stores { display: flex; align-items: center; gap: 8px; flex-basis: 100%; }
-  .play { display: inline-block; margin-left: -6px; line-height: 0; }
+  .stores { display: flex; align-items: center; gap: 10px; flex-basis: 100%; }
+  .play { display: inline-block; margin-left: -10px; line-height: 0; }
   .play img { display: block; height: 60px; width: auto; }
-  .appstore { display: inline-block; margin-left: -8px; line-height: 0; }
+  .appstore { display: inline-block; line-height: 0; }
   .appstore img { display: block; height: 40px; width: auto; }
-  .soon { position: relative; display: inline-block; margin-left: -8px; line-height: 0; }
+  .soon { position: relative; display: inline-block; line-height: 0; }
   .soon img { display: block; height: 40px; width: auto; opacity: 0.4; filter: grayscale(1); }
   .soon em {
-    position: absolute; top: -9px; right: -10px;
+    position: absolute; top: -9px; right: -4px;
     background: var(--green); color: var(--on-accent);
     font: 700 0.62rem/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     font-style: normal; letter-spacing: 0.06em; text-transform: uppercase;
@@ -286,8 +286,8 @@
           <a class="btn small more fliction" href="/fliction/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1.2 7.2 4.8 10.8 12 12-7.2 1.2-10.8 4.8-12 12-1.2-7.2-4.8-10.8-12-12 7.2-1.2 10.8-4.8 12-12z"/></svg>See Fliction videos and pricing</a>
           <div class="app-foot">
             <div class="stores">
-              <a class="play" href="https://play.google.com/store/apps/details?id=com.soluntion.fliction"><img src="assets/google-play-badge.png" alt="Get it on Google Play" width="155" height="60"></a>
               <a class="appstore" href="https://apps.apple.com/app/id6839092959"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
+              <a class="play" href="https://play.google.com/store/apps/details?id=com.soluntion.fliction"><img src="assets/google-play-badge.png" alt="Get it on Google Play" width="155" height="60"></a>
             </div>
             <a class="policy" href="https://ai-video-generator-2f572.web.app/privacy.html">Privacy policy</a>
             <a class="policy" href="https://ai-video-generator-2f572.web.app/terms.html">Terms of use</a>
@@ -312,8 +312,8 @@
           <a class="btn small more fotiction" href="/fotiction/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1.2 7.2 4.8 10.8 12 12-7.2 1.2-10.8 4.8-12 12-1.2-7.2-4.8-10.8-12-12 7.2-1.2 10.8-4.8 12-12z"/></svg>See Fotiction images and pricing</a>
           <div class="app-foot">
             <div class="stores">
-              <a class="play" href="https://play.google.com/store/apps/details?id=com.soluntion.fotiction"><img src="assets/google-play-badge.png" alt="Get it on Google Play" width="155" height="60"></a>
               <span class="soon" role="img" aria-label="App Store version coming soon"><img src="assets/app-store-badge.svg" alt="" width="120" height="40"><em>Coming soon</em></span>
+              <a class="play" href="https://play.google.com/store/apps/details?id=com.soluntion.fotiction"><img src="assets/google-play-badge.png" alt="Get it on Google Play" width="155" height="60"></a>
             </div>
             <a class="policy" href="https://fotiction.web.app/privacy.html">Privacy policy</a>
             <a class="policy" href="https://fotiction.web.app/terms.html">Terms of use</a>
@@ -338,8 +338,8 @@
           <a class="btn small more tracker-radar" href="/tracker-radar/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1.2 7.2 4.8 10.8 12 12-7.2 1.2-10.8 4.8-12 12-1.2-7.2-4.8-10.8-12-12 7.2-1.2 10.8-4.8 12-12z"/></svg>See how Tracker Radar works</a>
           <div class="app-foot">
             <div class="stores">
-              <a class="play" href="https://play.google.com/store/apps/details?id=com.soluntion.trackerradar"><img src="assets/google-play-badge.png" alt="Get it on Google Play" width="155" height="60"></a>
               <a class="appstore" href="https://apps.apple.com/app/id6837612163"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
+              <a class="play" href="https://play.google.com/store/apps/details?id=com.soluntion.trackerradar"><img src="assets/google-play-badge.png" alt="Get it on Google Play" width="155" height="60"></a>
             </div>
             <a class="policy" href="/tracker-radar-privacy/">Privacy policy</a>
           </div>
@@ -363,8 +363,8 @@
           <a class="btn small more camera-radar" href="/camera-radar/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1.2 7.2 4.8 10.8 12 12-7.2 1.2-10.8 4.8-12 12-1.2-7.2-4.8-10.8-12-12 7.2-1.2 10.8-4.8 12-12z"/></svg>See how Camera Radar works</a>
           <div class="app-foot">
             <div class="stores">
-              <a class="play" href="https://play.google.com/store/apps/details?id=com.soluntion.cameraradar"><img src="assets/google-play-badge.png" alt="Get it on Google Play" width="155" height="60"></a>
               <a class="appstore" href="https://apps.apple.com/app/id6852329252"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
+              <a class="play" href="https://play.google.com/store/apps/details?id=com.soluntion.cameraradar"><img src="assets/google-play-badge.png" alt="Get it on Google Play" width="155" height="60"></a>
             </div>
             <a class="policy" href="/camera-radar-privacy/">Privacy policy</a>
           </div>
@@ -389,8 +389,8 @@
           <a class="btn small more fortune-cookie" href="/fortune-cookie/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1.2 7.2 4.8 10.8 12 12-7.2 1.2-10.8 4.8-12 12-1.2-7.2-4.8-10.8-12-12 7.2-1.2 10.8-4.8 12-12z"/></svg>See how Fortune Cookie works</a>
           <div class="app-foot">
             <div class="stores">
-              <a class="play" href="https://play.google.com/store/apps/details?id=com.soluntion.fortunecookie"><img src="assets/google-play-badge.png" alt="Get it on Google Play" width="155" height="60"></a>
               <a class="appstore" href="https://apps.apple.com/app/id6827300837"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
+              <a class="play" href="https://play.google.com/store/apps/details?id=com.soluntion.fortunecookie"><img src="assets/google-play-badge.png" alt="Get it on Google Play" width="155" height="60"></a>
             </div>
             <a class="policy" href="/fortune-cookie-privacy/">Privacy policy</a>
           </div>
@@ -415,8 +415,8 @@
           <a class="btn small more fortune-horoscope" href="/fortune-horoscope/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1.2 7.2 4.8 10.8 12 12-7.2 1.2-10.8 4.8-12 12-1.2-7.2-4.8-10.8-12-12 7.2-1.2 10.8-4.8 12-12z"/></svg>See how Fortune Horoscope works</a>
           <div class="app-foot">
             <div class="stores">
-              <a class="play" href="https://play.google.com/store/apps/details?id=com.soluntion.fortunehoroscope"><img src="assets/google-play-badge.png" alt="Get it on Google Play" width="155" height="60"></a>
               <a class="appstore" href="https://apps.apple.com/app/id6837154533"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
+              <a class="play" href="https://play.google.com/store/apps/details?id=com.soluntion.fortunehoroscope"><img src="assets/google-play-badge.png" alt="Get it on Google Play" width="155" height="60"></a>
             </div>
             <a class="policy" href="/fortune-horoscope-privacy/">Privacy policy</a>
           </div>
@@ -440,8 +440,8 @@
           <a class="btn small more pressura" href="/pressura/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1.2 7.2 4.8 10.8 12 12-7.2 1.2-10.8 4.8-12 12-1.2-7.2-4.8-10.8-12-12 7.2-1.2 10.8-4.8 12-12z"/></svg>See how Pressura works</a>
           <div class="app-foot">
             <div class="stores">
-              <a class="play" href="https://play.google.com/store/apps/details?id=com.soluntion.pressura"><img src="assets/google-play-badge.png" alt="Get it on Google Play" width="155" height="60"></a>
               <a class="appstore" href="https://apps.apple.com/app/id6837047321"><img src="assets/app-store-badge.svg" alt="Download on the App Store" width="120" height="40"></a>
+              <a class="play" href="https://play.google.com/store/apps/details?id=com.soluntion.pressura"><img src="assets/google-play-badge.png" alt="Get it on Google Play" width="155" height="60"></a>
             </div>
             <a class="policy" href="/pressura-privacy/">Privacy policy</a>
           </div>
@@ -465,8 +465,8 @@
           <a class="btn small more sugressa" href="/sugressa/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1.2 7.2 4.8 10.8 12 12-7.2 1.2-10.8 4.8-12 12-1.2-7.2-4.8-10.8-12-12 7.2-1.2 10.8-4.8 12-12z"/></svg>See how Sugressa works</a>
           <div class="app-foot">
             <div class="stores">
-              <a class="play" href="https://play.google.com/store/apps/details?id=com.soluntion.glycora"><img src="assets/google-play-badge.png" alt="Get it on Google Play" width="155" height="60"></a>
               <span class="soon" role="img" aria-label="App Store version coming soon"><img src="assets/app-store-badge.svg" alt="" width="120" height="40"><em>Coming soon</em></span>
+              <a class="play" href="https://play.google.com/store/apps/details?id=com.soluntion.glycora"><img src="assets/google-play-badge.png" alt="Get it on Google Play" width="155" height="60"></a>
             </div>
             <a class="policy" href="/glycora-privacy/">Privacy policy</a>
           </div>
