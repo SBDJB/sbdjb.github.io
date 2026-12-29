@@ -52,10 +52,11 @@
   .app-name { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 1.25rem; }
   .app-name img { width: 60px; height: 60px; border-radius: 15px; }
   .lede { color: var(--muted); font-size: 1.18rem; max-width: 46ch; }
-  .stores { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 26px 0 8px; }
+  .stores { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 16px; margin: 26px 0 8px; }
   .stores a { line-height: 0; }
   .stores .ios img { height: 50px; width: auto; }
-  .stores .android img { height: 75px; width: auto; }
+  /* Google's PNG has 12px of clear space on each side: pull it in so the badges line up. */
+  .stores .android img { height: 75px; width: auto; margin: 0 -12px; }
   .fine { color: var(--muted); font-size: .92rem; }
 
   .hero { background: linear-gradient(#2a1b5c, var(--bg) 85%); }
