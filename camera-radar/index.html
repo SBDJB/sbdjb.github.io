@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera Radar: check a room for hidden cameras</title>
+<meta name="description" content="Check a hotel room or holiday rental for hidden cameras three ways: sweep the Wi-Fi for camera-like devices, spot the glint of a camera lens, and sense the magnetic field of hidden electronics. Free to scan, no account. For iPhone and Android.">
+<link rel="canonical" href="https://soluntion.com/camera-radar/">
+<link rel="icon" type="image/webp" href="assets/icon.webp">
+<link rel="apple-touch-icon" href="../assets/icon-cameraradar.webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Camera Radar: check a room for hidden cameras">
+<meta property="og:description" content="Sweep the Wi-Fi for camera-like devices, spot the glint of a camera lens and sense hidden electronics. Free to scan, no account, and what it finds stays on your phone.">
+<meta property="og:url" content="https://soluntion.com/camera-radar/">
+<meta property="og:image" content="https://soluntion.com/camera-radar/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#111821">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Camera Radar","applicationCategory":"UtilitiesApplication","operatingSystem":"iOS 17.0 or later, Android","url":"https://soluntion.com/camera-radar/","image":"https://soluntion.com/camera-radar/assets/share.jpg","description":"Check a room for hidden cameras three ways: sweep the Wi-Fi for camera-like devices, spot the glint of a camera lens, and sense the magnetic field of hidden electronics. Free to scan, no account, and what it finds stays on your phone.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Soluntion Labs","url":"https://soluntion.com/"}}
+</script>
+<script>
+  // ?from=ios (from the iPhone app) or ?from=android (from the Android app) shows only that phone's details.
+  (() => { const from = new URLSearchParams(location.search).get("from");
+    if (from === "ios" || from === "android") document.documentElement.classList.add("from-" + from); })();
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    /* The app icon: dark slate behind green radar rings, a cyan sweep and a red ring round the lens. */
+    --bg: #111821; --deep: #0b1016; --panel: #19222c; --line: #2b3643;
+    --fg: #eef3f6; --muted: #a9b6c1; --green: #00e676; --link: #6fe8ad; --cyan: #5fe1e8;
+    --red: #ff3d57; --orange: #f0a03a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.6; -webkit-font-smoothing: antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--link); }
+  :focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .from-ios .android, .from-android .ios { display: none !important; }
+
+  header.site { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+  .brand img { display: block; height: 42px; width: auto; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: .95rem; }
+  nav a:hover { color: var(--fg); }
+
+  h1 { font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.06; letter-spacing: -.03em; margin: 22px 0 18px; text-wrap: balance; }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.2; letter-spacing: -.02em; margin: 0 0 10px; text-wrap: balance; }
+  h3 { font-size: 1.08rem; margin: 0 0 6px; }
+  p { margin: 0; }
+  .sub { color: var(--muted); max-width: 62ch; margin-bottom: 30px; }
+  section { padding: 72px 0; scroll-margin-top: 10px; }
+  section.deep { background: var(--deep); }
+
+  .hero { padding: 40px 0 80px; }
+  .hero .wrap { display: grid; gap: 48px; align-items: center; }
+  .app-name { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 1.25rem; }
+  .app-name img { width: 60px; height: 60px; border-radius: 15px; }
+  .lede { color: var(--muted); font-size: 1.18rem; max-width: 46ch; }
+  .stores { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 26px 0 8px; }
+  .stores a { line-height: 0; }
+  .stores .ios img { height: 50px; width: auto; }
+  .stores .android img { height: 75px; width: auto; }
+  .fine { color: var(--muted); font-size: .92rem; }
+
+  /* A finding the app reports, over the Wi-Fi sweep screen. */
+  .demo { position: relative; max-width: 400px; width: 100%; margin: 0 auto; padding-top: 74px; }
+  .demo img { display: block; width: 78%; height: auto; margin-left: 22%; border-radius: 26px; border: 1px solid var(--line); }
+  .alert { position: absolute; left: 0; top: 0; z-index: 1; width: 88%; background: #3a2412; border: 1.5px solid var(--orange); border-radius: 22px; padding: 16px 18px; font-size: 1.05rem; line-height: 1.45; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+  .alert strong { display: block; }
+  .alert small { display: block; color: #ffd29a; font-size: .82rem; margin-top: 6px; letter-spacing: .02em; }
+
+  .tags { list-style: none; display: grid; grid-template-columns: minmax(0,1fr); gap: 14px; margin: 0; padding: 0; }
+  .tags li { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+  .tags b { display: inline-block; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: #fff; border-radius: 6px; padding: 3px 9px; margin-bottom: 10px; }
+  .tags p { color: var(--muted); font-size: .95rem; }
+  .tags ul { margin: 10px 0 0; padding-left: 18px; color: var(--muted); font-size: .95rem; }
+  .tags ul li { background: none; border: 0; border-radius: 0; padding: 2px 0; }
+  /* The tab colors in the app. */
+  .b-wifi { background: #d84343; } .b-magnetic { background: #a5620a; } .b-lens { background: #168a4a; }
+
+  .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 28px; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: block; font-size: 1.5rem; font-weight: 700; color: var(--green); margin-bottom: 4px; }
+  .steps p, .feats p, .rules p { color: var(--muted); }
+
+  .split { display: grid; gap: 36px; align-items: center; }
+  .split img { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border-radius: 26px; border: 1px solid var(--line); }
+  .feats { display: grid; gap: 20px; }
+  .level { font-weight: 700; font-size: .84rem; letter-spacing: .05em; text-transform: uppercase; }
+  .level.critical { color: var(--red); } .level.suspicious { color: var(--orange); }
+
+  .shots { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 14px; }
+  .shots figure { margin: 0; flex: 0 0 min(230px, 66vw); scroll-snap-align: start; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 26px; border: 1px solid var(--line); }
+  .shots figcaption { color: var(--muted); margin-top: 12px; font-size: .95rem; line-height: 1.45; }
+
+  .table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
+  th, td { text-align: left; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { color: var(--muted); font-weight: 600; font-size: .9rem; }
+  tbody th { font-weight: 600; }
+  td small { display: block; color: var(--muted); font-size: .86rem; }
+  .yes { color: var(--green); font-weight: 700; } .no { color: var(--muted); }
+  .pricing { display: grid; gap: 40px; }
+  .plain { margin: 26px 0 0; padding-left: 20px; color: var(--muted); max-width: 68ch; }
+  .plain li { padding: 4px 0; }
+  .plain strong { color: var(--fg); }
+
+  .rules { display: grid; gap: 24px; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; padding: 16px 0; }
+  summary:hover { color: var(--link); }
+  details p { color: var(--muted); max-width: 68ch; padding: 0 0 18px; }
+  .mail { font-weight: 600; }
+
+  .last { text-align: center; }
+  .last .stores { justify-content: center; }
+  footer.site { border-top: 1px solid var(--line); padding: 28px 0 56px; color: var(--muted); font-size: .88rem; }
+  footer.site .links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  footer.site a { color: var(--muted); }
+  footer.site p { margin-top: 14px; max-width: 78ch; }
+
+  @media (min-width: 760px) {
+    .hero .wrap { grid-template-columns: 1.15fr .85fr; }
+    .tags { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .steps, .rules { grid-template-columns: repeat(3, 1fr); }
+    .split { grid-template-columns: .8fr 1.2fr; }
+    .split.flip { grid-template-columns: 1.2fr .8fr; }
+    .split.flip > :first-child { order: 2; }
+    .pricing { grid-template-columns: 1.1fr .9fr; gap: 56px; }
+  }
+  @media (min-width: 1040px) { .shots figure { flex: 1 1 0; } }
+  @media (max-width: 560px) {
+    nav a { margin-left: 14px; } nav a.opt { display: none; }
+    .brand img { height: 32px; }
+    section { padding: 54px 0; }
+    .hero { padding: 20px 0 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="site wrap">
+  <a class="brand" href="/"><img src="../assets/brand/soluntion-logo-dark.svg" alt="Soluntion Labs" width="231" height="42"></a>
+  <nav>
+    <a class="opt" href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#help">Help</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="app-name"><img src="assets/icon.webp" alt="" width="60" height="60">Camera Radar</div>
+        <h1>Check a room for hidden cameras</h1>
+        <p class="lede">Staying in a hotel or a holiday rental? Camera Radar checks three ways: it sweeps the Wi-Fi for camera-like devices, looks for the glint of a camera lens, and senses the magnetic field of hidden electronics.</p>
+        <div class="stores">
+          <a class="ios" href="https://apps.apple.com/app/id6852329252"><img src="../assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+          <a class="android" href="https://play.google.com/store/apps/details?id=com.soluntion.cameraradar"><img src="../assets/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
+        </div>
+        <p class="fine">All three scans are free. No account, and what it finds stays on your phone.</p>
+      </div>
+      <div class="demo">
+        <p class="alert"><strong>Camera-like device found</strong>IPCAM-3F2A streams video over RTSP/ONVIF<small>SUSPICIOUS · WI-FI</small></p>
+        <img src="assets/screen-wifi.webp" width="640" height="1240" alt="Camera Radar’s Wi-Fi sweep listing a device marked CAM / BUG as an RTSP/ONVIF security camera, above a router, a smart TV, a phone and a printer">
+      </div>
+    </div>
+  </section>
+
+  <section class="deep" id="scans">
+    <div class="wrap">
+      <h2>Three ways to look</h2>
+      <p class="sub">A hidden camera can hide on the Wi-Fi, behind a tiny lens or inside an everyday object. Each scan catches what the others can miss.</p>
+      <ul class="tags">
+        <li><b class="b-wifi">Wi-Fi</b><h3>Wi-Fi sweep</h3><p>Lists the devices on the Wi-Fi network you’re connected to, by type, and flags the camera-like ones.</p>
+          <ul><li>Cameras, smart TVs, phones, computers, printers, smart-home devices and routers</li><li>Name the devices you recognize, so you know what’s left to check</li></ul></li>
+        <li><b class="b-lens">Lens</b><h3>Lens finder</h3><p>Turn on the torch and sweep the room slowly. A camera lens throws back a small, bright glint, and Camera Radar marks it on screen.</p>
+          <ul><li>Works on cameras that aren’t on any Wi-Fi</li><li>A red filter makes small glints easier to see</li></ul></li>
+        <li><b class="b-magnetic">Magnetic</b><h3>Magnetic scanner</h3><p>Your phone’s magnetometer senses the magnetic field around electronics hidden in ordinary things.</p>
+          <ul><li>Calibrate to the room, then move along walls and objects</li><li>Strong readings are flagged as you go</li></ul></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>A room checked in three steps</h2>
+      <p class="sub">You don’t need to know anything about networks or cameras.</p>
+      <ol class="steps">
+        <li><h3>Sweep the Wi-Fi</h3><p>Join the room’s Wi-Fi and start a sweep. Devices appear as they answer, and camera-like ones are flagged, with the reason on each card. <span class="ios">On iPhone, allow Local Network access when asked.</span> <span class="android">On Android, allow location access when asked: Android needs it to show the network you’re on.</span></p></li>
+        <li><h3>Look for a lens</h3><p>Turn on the torch and move slowly, about 40 cm (16 in) from what you check: smoke detectors, clocks, chargers, vents, shelves. The torch blinks now and then to test each glint.</p></li>
+        <li><h3>Feel for electronics</h3><p>Calibrate away from electronics, then move your phone slowly along walls and objects. A strong reading where nothing should be is worth a closer look.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="deep">
+    <div class="wrap split">
+      <img src="assets/screen-report.webp" width="640" height="1240" loading="lazy" alt="The Scan Report listing a camera-like device found on Wi-Fi, a strong magnetic field marked Critical and a confirmed lens reflection">
+      <div>
+        <h2>It tells you which ones matter</h2>
+        <p class="sub">A room is full of gadgets and shiny things. Camera Radar looks for evidence before it flags anything, and says what it found.</p>
+        <div class="feats">
+          <div><p class="level suspicious">Suspicious</p><h3>Camera-like device found</h3><p>A device on the Wi-Fi streams video the way cameras do, or shows a camera maker’s web page. TVs, phones, printers and routers are listed by type, not flagged.</p></div>
+          <div><p class="level suspicious">Suspicious</p><h3>Lens reflection confirmed</h3><p>A glint counts only if it goes dark each time the torch blinks, twice in a row, and dims more than what’s around it, so screens and patterned fabric don’t count.</p></div>
+          <div><p class="level critical">Critical</p><h3>Strong magnetic field</h3><p>A reading well above the room’s baseline. Weaker ones show as an elevated field.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split flip">
+      <img src="assets/screen-compass.webp" width="640" height="1240" loading="lazy" alt="The Magnetic tab’s compass view plotting each strong reading by the direction it came from, with peaks in microtesla">
+      <div>
+        <h2>Premium puts it all together</h2>
+        <p class="sub">The scans stay free. Premium keeps a record of what they found and removes the ads.</p>
+        <div class="feats">
+          <div><h3>Scan Report</h3><p>Every suspicious finding from Wi-Fi, Lens and Magnetic in one place, ready to share as text.</p></div>
+          <div><h3>Magnetic history and compass</h3><p>Review each strong reading, and see on a compass which direction it came from.</p></div>
+          <div><h3>Wi-Fi device details</h3><p>The manufacturer and model of a device on the network, when it tells them.</p></div>
+          <div><h3>No ads</h3><p>Use the whole app without interruptions.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep">
+    <div class="wrap">
+      <h2>Inside the app</h2>
+      <p class="sub">Available in 36 languages, including Arabic and Hebrew. These are Android screens; the iPhone app looks much the same.</p>
+      <div class="shots" tabindex="0" role="region" aria-label="App screenshots">
+        <figure><img src="assets/screen-wifi.webp" width="640" height="1240" loading="lazy" alt="Wi-Fi sweep with a device flagged as CAM / BUG"><figcaption>Camera-like devices stand out on the Wi-Fi</figcaption></figure>
+        <figure><img src="assets/screen-magnetic.webp" width="640" height="1240" loading="lazy" alt="Magnetic scanner gauge at the room’s baseline, with a session log of elevated and strong readings"><figcaption>The magnetic scanner and its session log</figcaption></figure>
+        <figure><img src="assets/screen-report.webp" width="640" height="1240" loading="lazy" alt="Scan Report with Wi-Fi, magnetic and lens findings"><figcaption>One report for all three scans</figcaption></figure>
+        <figure><img src="assets/screen-compass.webp" width="640" height="1240" loading="lazy" alt="Compass view of strong magnetic readings by direction"><figcaption>See where a strong reading came from</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Free to scan, Premium to keep the record</h2>
+      <p class="sub">All three scans are free, with ads. Premium adds the report, the magnetic history and the device details, and removes the ads.</p>
+      <div class="pricing">
+        <div class="table"><table>
+          <caption>What’s included</caption>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Premium</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Wi-Fi sweep, with camera-like devices flagged</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Lens finder and red filter</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Magnetic scanner</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Name the devices you recognize</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Scan Report</th><td class="no">–</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Magnetic history and compass</th><td class="no">–</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Wi-Fi device manufacturer and model</th><td class="no">–</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Ads</th><td>Yes</td><td class="yes">None</td></tr>
+          </tbody>
+        </table></div>
+        <div class="table"><table>
+          <caption>Premium, in US dollars</caption>
+          <thead><tr><th scope="col">Plan</th><th scope="col" class="ios">iPhone</th><th scope="col" class="android">Android</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Monthly</th><td class="ios">$4.99</td><td class="android">$4.98</td></tr>
+            <tr><th scope="row">Yearly</th><td class="ios">$9.99 the first year<small>then $29.99 a year</small></td><td class="android">$9.99 the first year<small>then $29.98 a year</small></td></tr>
+            <tr><th scope="row">Free trial</th><td class="ios">3 days on Monthly<small>for new subscribers</small></td><td class="android">3 days on a new install<small>no payment needed</small></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <ul class="plain">
+        <li><strong>Subscriptions renew automatically</strong> until you cancel, at least 24 hours before the period ends.</li>
+        <li class="ios">On iPhone, each Apple Account gets one introductory offer: the free days or the lower first year.</li>
+        <li>The store shows prices in your currency, and they can differ by country. The app always has the current ones.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="deep" id="privacy">
+    <div class="wrap">
+      <h2>Private by design</h2>
+      <p class="sub">An app that looks for cameras shouldn’t be watching you.</p>
+      <div class="rules">
+        <div><h3>Camera images are never kept</h3><p>The lens finder checks each picture as it arrives. Nothing is saved or sent, and we never see what you scan.</p></div>
+        <div><h3>No account, no server</h3><p>There’s nothing to sign up for, no analytics, and Camera Radar has no server of its own. What the scans find stays on your phone.</p></div>
+        <div><h3>Ads only in the free version</h3><p>The free version shows Google AdMob ads, which may use your advertising ID. They never see your scans. <a href="/camera-radar-privacy/">Read the privacy policy</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="help">
+    <div class="wrap">
+      <h2>Questions and help</h2>
+      <p class="sub">Can’t find your answer? Write to <a class="mail" href="mailto:support@soluntion.com?subject=Camera%20Radar">support@soluntion.com</a>.</p>
+        <details><summary>I found a camera. What should I do?</summary><p>If you feel unsafe, leave the room and contact the police or local emergency services. A camera can be evidence, so don’t throw it away; photograph it and where you found it. In a hotel or a rental, tell the front desk or the host, and report it to the booking platform. Some cameras are allowed, such as a disclosed doorbell camera, so check the listing too.</p></details>
+        <details><summary>Is Camera Radar free?</summary><p>Yes. The Wi-Fi sweep, the lens finder and the magnetic scanner are all free, with ads. Premium adds the Scan Report, the magnetic history and compass, and Wi-Fi device details, and removes the ads.</p></details>
+        <details><summary>Why doesn’t the Wi-Fi sweep show a camera?</summary><p>It only sees devices on the Wi-Fi network your phone is connected to. A camera on its own network, on mobile data or recording to a memory card won’t appear, and guest networks often keep devices apart. That’s why there’s a lens finder and a magnetic scanner too.</p></details>
+        <details><summary>Why did the lens finder mark something that isn’t a camera?</summary><p>Shiny metal and glossy plastic can throw the torch back just like a lens. Camera Radar calls a glint a possible lens for that reason. Go up close and look: a lens is a small, dark, round opening behind glass.</p></details>
+        <details><summary>How close should I hold my phone?</summary><p>About 40 cm (16 in) from what you check, and move slowly. Further away, a lens’s glint gets too small to tell apart from other reflections.</p></details>
+        <details><summary>Can it find every camera?</summary><p>No app can promise that. A camera that’s switched off, off the Wi-Fi, well shielded or out of sight won’t show up. Camera Radar is a detection aid, not a replacement for professional security advice.</p></details>
+        <details><summary>How do I cancel Premium?</summary><p><span class="ios">On iPhone, open the Settings app → your name → Subscriptions.</span> <span class="android">On Android, open Google Play → your profile picture → Payments &amp; subscriptions.</span> Cancel at least 24 hours before the period ends. Deleting the app doesn’t cancel it.</p></details>
+        <details><summary>How do I get a refund?</summary><p><span class="ios">On iPhone, ask Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</span> <span class="android">On Android, ask through Google Play.</span> The store you bought from decides.</p></details>
+        <details><summary>I have a new phone. How do I get Premium back?</summary><p>Install Camera Radar with the same Apple or Google account and open the Premium screen. Your subscription comes back on its own, or tap Restore. Scan results don’t carry over: they’re kept on the phone only while you use the app.</p></details>
+    </div>
+  </section>
+
+  <section class="deep last">
+    <div class="wrap">
+      <h2>Check your next room</h2>
+      <div class="stores">
+          <a class="ios" href="https://apps.apple.com/app/id6852329252"><img src="../assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+          <a class="android" href="https://play.google.com/store/apps/details?id=com.soluntion.cameraradar"><img src="../assets/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
+        </div>
+      <p class="fine">Free to install, with ads and an optional Premium subscription. iPhone needs iOS 17 or later.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="links">
+      <a href="/">All our apps</a>
+      <a href="/camera-radar-privacy/">Privacy policy</a>
+      <a href="mailto:support@soluntion.com?subject=Camera%20Radar">Contact</a>
+    </div>
+    <p>&copy; 2026 Soluntion Labs. Camera Radar isn’t affiliated with any camera maker. iPhone and the App Store are trademarks of Apple Inc.<span class="android"> Google Play and the Google Play logo are trademarks of Google LLC.</span> If you believe you’re in danger, contact your local emergency services.</p>
+  </div>
+</footer>
+
+</body>
+</html>
