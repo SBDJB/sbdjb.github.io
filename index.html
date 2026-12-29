@@ -170,6 +170,7 @@
   .more.fliction { background: linear-gradient(100deg, #8a3fd6, #cf2f8f); color: #fff; }
   .more.tracker-radar { background: linear-gradient(100deg, #0c5d4a, #0f7f8c); color: #fff; }
   .more.camera-radar { background: linear-gradient(100deg, #075234, #0d7346); color: #fff; }
+  .more.fortune-cookie { background: linear-gradient(100deg, #a82a1c, #b0432a 45%, #8f5a08); color: #fff; }
   .more.fotiction { background: linear-gradient(100deg, #0c78b8, #7440f0 35%, #cc2a8c 72%, #d1432a); color: #fff; }
   .more svg { width: 1em; height: 1em; margin-right: 7px; vertical-align: -0.12em; fill: currentColor; }
   .note { color: var(--muted); font-size: 0.88rem; margin: 14px 0 0; }
@@ -367,9 +368,9 @@
 
         <article class="app" id="fortune-cookie">
           <div class="app-head">
-            <img src="assets/icon-fortunecookie.webp" alt="Fortune Cookie app icon" width="64" height="64">
+            <a href="/fortune-cookie/" tabindex="-1" aria-hidden="true"><img src="assets/icon-fortunecookie.webp" alt="" width="64" height="64"></a>
             <div>
-              <h3>Fortune Cookie</h3>
+              <h3><a href="/fortune-cookie/">Fortune Cookie</a></h3>
               <p>A new fortune every day</p>
             </div>
           </div>
@@ -380,6 +381,7 @@
             <li>Share any fortune as a picture</li>
             <li>The Fortune Wall: today's fortunes from people around the world, with reactions and streaks</li>
           </ul>
+          <a class="btn small more fortune-cookie" href="/fortune-cookie/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1.2 7.2 4.8 10.8 12 12-7.2 1.2-10.8 4.8-12 12-1.2-7.2-4.8-10.8-12-12 7.2-1.2 10.8-4.8 12-12z"/></svg>See how Fortune Cookie works</a>
           <div class="app-foot">
             <div class="stores">
               <a class="play" href="https://play.google.com/store/apps/details?id=com.soluntion.fortunecookie"><img src="assets/google-play-badge.png" alt="Get it on Google Play" width="155" height="60"></a>

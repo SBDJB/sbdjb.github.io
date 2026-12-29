@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fortune Cookie: crack a new fortune every day</title>
+<meta name="description" content="Tap a cookie, hear it crack, and read a new fortune with six lucky numbers every day. Rare cookies, streaks and the Fortune Wall. Free for iPhone and Android.">
+<link rel="canonical" href="https://soluntion.com/fortune-cookie/">
+<link rel="icon" type="image/webp" href="assets/icon.webp">
+<link rel="apple-touch-icon" href="../assets/icon-fortunecookie.webp">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fortune Cookie: crack a new fortune every day">
+<meta property="og:description" content="Tap a cookie, hear it crack, and read a new fortune with six lucky numbers every day. Rare cookies, streaks and the Fortune Wall. Free for iPhone and Android.">
+<meta property="og:url" content="https://soluntion.com/fortune-cookie/">
+<meta property="og:image" content="https://soluntion.com/fortune-cookie/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#241612">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fortune Cookie","applicationCategory":"EntertainmentApplication","operatingSystem":"iOS 17.0 or later, Android 8.0 or later","url":"https://soluntion.com/fortune-cookie/","image":"https://soluntion.com/fortune-cookie/assets/share.jpg","description":"Tap a cookie, hear it crack, and read a new fortune with six lucky numbers every day. Rare cookies, streaks and the Fortune Wall. Free for iPhone and Android.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Soluntion Labs","url":"https://soluntion.com/"}}
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #241612; --deep: #1a0f0c; --panel: #35221b; --line: #53382d;
+    --fg: #fdf4e6; --muted: #d0b9a8; --violet: #c8452f; --lilac: #f2c65f; --pink: #f2c65f;
+    --paper: #fffaf0; --ink: #a5281f; --green: #8fd0a4;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.6; -webkit-font-smoothing: antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--lilac); }
+  :focus-visible { outline: 3px solid var(--lilac); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  header.site { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+  .brand img { display: block; height: 42px; width: auto; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: .95rem; }
+  nav a:hover { color: var(--fg); }
+
+  h1 { font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.06; letter-spacing: -.03em; margin: 22px 0 18px; text-wrap: balance; }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.2; letter-spacing: -.02em; margin: 0 0 10px; text-wrap: balance; }
+  h3 { font-size: 1.08rem; margin: 0 0 6px; }
+  p { margin: 0; }
+  .sub { color: var(--muted); max-width: 62ch; margin-bottom: 30px; }
+  section { padding: 72px 0; scroll-margin-top: 10px; }
+  section.deep { background: var(--deep); }
+
+  .hero { padding: 40px 0 80px; }
+  .hero .wrap { display: grid; gap: 48px; align-items: center; }
+  .app-name { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 1.25rem; }
+  .app-name img { width: 60px; height: 60px; border-radius: 15px; }
+  .lede { color: var(--muted); font-size: 1.18rem; max-width: 46ch; }
+  .stores { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 26px 0 8px; }
+  .stores a { line-height: 0; }
+  .stores .ios img { height: 50px; width: auto; }
+  .stores .android img { height: 75px; width: auto; }
+  .fine { color: var(--muted); font-size: .92rem; }
+
+  /* The cookie: tap it to crack it, like in the app. */
+  .demo { width: 100%; max-width: 420px; margin: 0 auto; text-align: center; }
+  .stage { position: relative; height: 290px; display: grid; place-items: center; }
+  .stage::before { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side, rgba(242,198,95,.24), transparent); }
+  .crack { position: relative; border: 0; background: none; padding: 0; cursor: pointer; line-height: 0; transition: transform .2s; }
+  .crack:hover { transform: scale(1.04) rotate(-2deg); }
+  .crack img { width: 270px; height: auto; filter: drop-shadow(0 18px 22px rgba(0,0,0,.45)); }
+  .crack.shake img { animation: shake .32s linear; }
+  .open { position: relative; width: 340px; max-width: 100%; height: auto; filter: drop-shadow(0 18px 22px rgba(0,0,0,.45)); animation: pop .3s ease-out; }
+  @keyframes shake { 25% { transform: rotate(-7deg); } 50% { transform: rotate(6deg) scale(1.03); } 75% { transform: rotate(-5deg); } }
+  @keyframes pop { from { transform: scale(.86); } }
+  @keyframes rise { from { opacity: 0; transform: translateY(-14px); } }
+  .result { min-height: 246px; }
+  .hint { color: var(--muted); padding-top: 8px; }
+  .slip { position: relative; background: var(--paper); color: var(--ink); border-radius: 10px; padding: 24px 22px 18px; box-shadow: 0 14px 34px rgba(0,0,0,.35); }
+  .slip.on { animation: rise .4s ease-out; }
+  .slip p { font: 1.36rem/1.35 Georgia, "Noto Serif", serif; min-height: 2.7em; display: grid; place-items: center; text-wrap: balance; }
+  .slip small { display: block; border-top: 1px solid #ecd6c4; margin-top: 14px; padding-top: 12px; color: #75594b; font-size: .92rem; font-variant-numeric: tabular-nums; }
+  .slip b { position: absolute; top: -13px; left: 50%; transform: translateX(-50%); white-space: nowrap; border-radius: 999px; padding: 2px 14px; font-size: .8rem; color: #fff; }
+  .slip b.golden { background: #8a6200; } .slip b.mystery { background: #64479c; } .slip b.love { background: #b92e5e; }
+  .again { font: inherit; font-weight: 600; color: #fff; background: #b8391f; border: 0; border-radius: 999px; padding: 11px 24px; margin-top: 18px; cursor: pointer; }
+  .again:hover { background: #a02f18; }
+  [hidden] { display: none !important; }
+
+  figure { margin: 0; }
+  figcaption { margin-top: 12px; font-size: .95rem; line-height: 1.45; }
+  .rare { display: grid; gap: 34px; }
+  .rare img { display: block; width: 170px; height: auto; margin: 0 0 14px -8px; filter: drop-shadow(0 12px 16px rgba(0,0,0,.4)); }
+
+  .wall { display: grid; gap: 40px; align-items: center; }
+  .posts { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .posts li { border-radius: 18px; padding: 16px 20px; color: #4d3708; background: linear-gradient(110deg, #f6df9c, #e3ba50); }
+  .posts li:nth-child(2) { color: #f6e8c6; background: linear-gradient(110deg, #2c3b6b, #151a38); }
+  .posts li:nth-child(3) { color: #1b4a35; background: linear-gradient(110deg, #e2f2df, #9dcdb1); }
+  .posts span { display: flex; justify-content: space-between; gap: 12px; font-size: .86rem; }
+  .posts p { font: 1.22rem/1.35 Georgia, "Noto Serif", serif; margin: 6px 0 8px; }
+  .posts em { font-style: normal; font-size: .92rem; word-spacing: .15em; }
+  .wall .plain { margin-top: 0; }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .card { aspect-ratio: 4/5; border-radius: 14px; display: grid; place-items: center; padding: 9%; background: linear-gradient(#f6d8a8, #c98b3e); }
+  .card p { background: #fffbf2; color: #a5281f; border-radius: 6px; padding: 14px 10px; width: 100%; text-align: center; font: 1.02rem/1.35 Georgia, "Noto Serif", serif; box-shadow: 0 6px 16px rgba(0,0,0,.22); }
+  .card.gold { background: radial-gradient(circle at 30% 20%, #fff0c4, #f0cb6b 45%, #c99718); } .card.gold p { color: #6b4a05; outline: 2px solid #d9a92c; }
+  .card.midnight { background: linear-gradient(#27305c, #0f1226); } .card.midnight p { color: #232c5a; box-shadow: 0 0 26px rgba(240,215,140,.45); }
+  .card.jade { background: radial-gradient(circle at 50% 0, #dff0dc, #86bf9e 50%, #34735a); } .card.jade p { color: #1c5640; border-top: 4px solid #3d8f6d; }
+
+  .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 28px; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: block; font-size: 1.5rem; font-weight: 700; color: var(--pink); margin-bottom: 4px; }
+  .steps p, .rare p, .rules p { color: var(--muted); }
+
+  .shots { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 14px; }
+  .shots figure { flex: 0 0 min(230px, 66vw); scroll-snap-align: start; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 26px; border: 1px solid var(--line); }
+  .shots figcaption { color: var(--muted); }
+
+  .pricing { display: grid; gap: 28px; }
+  .table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
+  th, td { text-align: right; padding: 11px 0 11px 14px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  thead th { color: var(--muted); font-weight: 600; font-size: .9rem; }
+  tbody th { font-weight: 600; }
+  tbody th small { display: block; color: var(--muted); font-weight: 400; font-size: .86rem; }
+  .plain { margin: 26px 0 0; padding-left: 20px; color: var(--muted); max-width: 68ch; }
+  .plain li { padding: 4px 0; }
+  .plain strong { color: var(--fg); }
+
+  .rules { display: grid; gap: 24px; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; padding: 16px 0; }
+  summary:hover { color: var(--lilac); }
+  details p { color: var(--muted); max-width: 68ch; padding: 0 0 18px; }
+  .mail { font-weight: 600; }
+
+  .last { text-align: center; }
+  .last .stores { justify-content: center; }
+  footer.site { border-top: 1px solid var(--line); padding: 28px 0 56px; color: var(--muted); font-size: .88rem; }
+  footer.site .links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  footer.site a { color: var(--muted); }
+  footer.site p { margin-top: 14px; max-width: 78ch; }
+
+  @media (min-width: 760px) {
+    .hero .wrap { grid-template-columns: 1.15fr .85fr; }
+    .rare { grid-template-columns: repeat(3, 1fr); }
+    .cards { grid-template-columns: repeat(4, 1fr); }
+    .steps, .rules { grid-template-columns: repeat(3, 1fr); }
+    .wall { grid-template-columns: .95fr 1.05fr; }
+    .pricing { grid-template-columns: 1fr 1fr; gap: 56px; }
+  }
+  @media (min-width: 1040px) { .shots figure { flex: 1 1 0; } }
+  @media (max-width: 560px) {
+    nav a { margin-left: 14px; } nav a.opt { display: none; }
+    .brand img { height: 32px; }
+    section { padding: 54px 0; }
+    .hero { padding: 20px 0 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .crack.shake img { animation: none; } .open, .slip.on { animation: none; } }
+  .yes { color: var(--green); font-weight: 700; } .no { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header class="site wrap">
+  <a class="brand" href="/"><img src="../assets/brand/soluntion-logo-dark.svg" alt="Soluntion Labs" width="231" height="42"></a>
+  <nav>
+    <a class="opt" href="#wall">Fortune Wall</a>
+    <a href="#club">Club</a>
+    <a href="#help">Help</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="app-name"><img src="assets/icon.webp" alt="" width="60" height="60">Fortune Cookie</div>
+        <h1>Crack a fresh fortune every day</h1>
+        <p class="lede">Tap the cookie, hear it crack, and read the fortune inside. There’s a new one waiting every day.</p>
+        <div class="stores">
+          <a class="ios" href="https://apps.apple.com/app/id6827300837"><img src="../assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+          <a class="android" href="https://play.google.com/store/apps/details?id=com.soluntion.fortunecookie"><img src="../assets/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
+        </div>
+        <p class="fine">Free, with no account. In 36 languages.</p>
+      </div>
+      <div class="demo" id="demo">
+        <div class="stage">
+          <button class="crack" type="button" aria-label="Crack the fortune cookie"><img src="assets/whole-plain.webp" alt="" width="460" height="439"></button>
+          <img class="open" src="assets/open-plain.webp" alt="" width="640" height="318" hidden>
+        </div>
+        <div class="result">
+          <p class="hint">Go on, tap the cookie</p>
+          <div aria-live="polite"><div class="slip" hidden><b hidden></b><p></p><small></small></div></div>
+          <button class="again" type="button" hidden>Crack another</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep">
+    <div class="wrap">
+      <h2>Rare cookies to find</h2>
+      <p class="sub">Most cookies are everyday ones, in five colors. About 1 in 20 is something special.</p>
+      <div class="rare">
+        <div><img src="assets/whole-golden.webp" alt="A golden fortune cookie" width="460" height="439" loading="lazy"><h3>Golden cookies</h3><p>Fortunes full of wisdom and motivation.</p></div>
+        <div><img src="assets/whole-chocolate.webp" alt="A dark chocolate-colored fortune cookie" width="460" height="439" loading="lazy"><h3>Mystery cookies</h3><p>A little adventure, or a little humor. You won’t know until it cracks.</p></div>
+        <div><img src="assets/whole-pink.webp" alt="A pink fortune cookie" width="460" height="439" loading="lazy"><h3>Love cookies</h3><p>The rarest of all, with a fortune from the heart.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>A little ritual for every day</h2>
+      <p class="sub">It takes a few seconds, and a reminder can tell you when your cookie is ready.</p>
+      <ol class="steps">
+        <li><h3>Tap the cookie</h3><p>Hear it crack and watch the crumbs fly.</p></li>
+        <li><h3>Read your fortune</h3><p>One of 888 written for this app, with six lucky numbers on every slip.</p></li>
+        <li><h3>Come back tomorrow</h3><p>Crack one every day and your streak grows.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="deep" id="wall">
+    <div class="wrap wall">
+      <div>
+        <h2>The Fortune Wall brings everyone’s luck together</h2>
+        <p class="sub">Today’s fortunes from people around the world, shown in your language.</p>
+        <ul class="plain">
+          <li><strong>Everyone can read it.</strong> Browse by language or country.</li>
+          <li><strong>React with 🥠 ✨ 🍀.</strong> Open to everyone on Android, and to Club members on iPhone.</li>
+          <li><strong>Club members can post</strong> their fortune of the day and show off their streak.</li>
+          <li><strong>No names and no comments.</strong> Posts disappear after 7 days.</li>
+        </ul>
+      </div>
+      <figure>
+        <ul class="posts">
+          <li><span>Brazil <i>12-day streak</i></span><p>Some answers only appear after you start walking.</p><em>🥠 12 &nbsp; ✨ 4 &nbsp; 🍀 2</em></li>
+          <li><span>Japan <i>5-day streak</i></span><p>Be gentle with yourself. You are someone’s favorite person too.</p><em>🥠 31 &nbsp; ✨ 9 &nbsp; 🍀 6</em></li>
+          <li><span>Canada</span><p>Today’s forecast: ninety percent chance of being awesome.</p><em>🥠 7 &nbsp; ✨ 2 &nbsp; 🍀 1</em></li>
+        </ul>
+        <figcaption class="fine">Example posts</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Share the good ones</h2>
+      <p class="sub">Turn any fortune into a card for your friends. Classic is free, and the Club adds Gold, Midnight, Jade and seasonal designs such as Lunar New Year.</p>
+      <div class="cards">
+        <figure><div class="card"><p>Patience is just curiosity that learned to sit still.</p></div><figcaption>Classic</figcaption></figure>
+        <figure><div class="card gold"><p>Patience is just curiosity that learned to sit still.</p></div><figcaption>Gold</figcaption></figure>
+        <figure><div class="card midnight"><p>Patience is just curiosity that learned to sit still.</p></div><figcaption>Midnight</figcaption></figure>
+        <figure><div class="card jade"><p>Patience is just curiosity that learned to sit still.</p></div><figcaption>Jade</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep">
+    <div class="wrap">
+      <h2>Inside the app</h2>
+      <p class="sub">Shown on iPhone. The Android app works the same way.</p>
+      <div class="shots" tabindex="0" role="region" aria-label="App screenshots">
+        <figure><img src="assets/screen-fortune.webp" width="640" height="1391" loading="lazy" alt="A cracked golden cookie with a fortune, six lucky numbers and buttons to share it or post it to the Wall"><figcaption>Your fortune, with six lucky numbers</figcaption></figure>
+        <figure><img src="assets/screen-wall.webp" width="640" height="1391" loading="lazy" alt="The Fortune Wall with posts from Brazil, Japan and Canada and a count of reactions on each"><figcaption>Today’s fortunes from around the world</figcaption></figure>
+        <figure><img src="assets/screen-cards.webp" width="640" height="1391" loading="lazy" alt="The share-card picker with Classic, Gold, Midnight, Jade and Lunar New Year designs"><figcaption>Pick a card and share it anywhere</figcaption></figure>
+        <figure><img src="assets/screen-collection.webp" width="640" height="1391" loading="lazy" alt="A collection of 13 cracked cookies with counts of golden, mystery and love cookies"><figcaption>Every fortune you’ve cracked, saved</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="club">
+    <div class="wrap">
+      <h2>Free every day, with a Club for the biggest fans</h2>
+      <p class="sub">The daily cookie is always free, with ads. The optional Fortune Cookie Club adds the rest.</p>
+      <div class="table"><table>
+        <caption>What’s included</caption>
+        <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Club</th></tr></thead>
+        <tbody>
+            <tr><th scope="row">A new cookie every day</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Golden, mystery and love cookies</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Streak and collection</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Read the Fortune Wall</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">React on the Fortune Wall</th><td class="yes">On Android</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Post to the Fortune Wall</th><td class="no">–</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Share cards</th><td>Classic</td><td>Classic, Gold, Midnight, Jade and seasonal</td></tr>
+            <tr><th scope="row">Bonus and lunch cookies</th><td>Watch a video</td><td>No video</td></tr>
+            <tr><th scope="row">Club badge on your streak</th><td class="no">–</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Ads</th><td>Yes</td><td class="yes">None</td></tr>
+        </tbody>
+      </table></div>
+      <ul class="plain">
+        <li><strong>Monthly or yearly.</strong> The yearly plan starts with a 7-day free trial for new members.</li>
+        <li><strong>It renews automatically</strong> until you cancel, at least 24 hours before the period ends.</li>
+        <li>The Club page in the app shows the current price in your currency.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="deep" id="privacy">
+    <div class="wrap">
+      <h2>Private by design</h2>
+      <p class="sub">Cracking a cookie doesn’t need your name, your email or an account.</p>
+      <div class="rules">
+        <div><h3>Your fortunes stay with you</h3><p>Your streak and collection are saved on your phone.</p></div>
+        <div><h3>Wall posts don’t say who you are</h3><p>A post shows the fortune, the card design, your country and your streak. You can hide the country.</p></div>
+        <div><h3>Ads only in the free version</h3><p>The free version shows Google AdMob ads, which may use your advertising ID. <a href="/fortune-cookie-privacy/">Read the privacy policy</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="help">
+    <div class="wrap">
+      <h2>Questions and help</h2>
+      <p class="sub">Can’t find your answer? Write to <a class="mail" href="mailto:support@soluntion.com?subject=Fortune%20Cookie">support@soluntion.com</a>.</p>
+        <details><summary>Is Fortune Cookie free?</summary><p>Yes. You get a new cookie every day for free, with ads. The Fortune Cookie Club is an optional subscription that adds extras and removes the ads.</p></details>
+        <details><summary>Can I crack more than one cookie a day?</summary><p>Yes. Watch a short video to crack a bonus cookie, up to five a day, plus a lunch cookie after lunch. Club members don’t need to watch the videos.</p></details>
+        <details><summary>How do streaks work?</summary><p>Crack your daily cookie every day and your streak grows by one. If you miss a day, it starts again at one, and your best streak stays in your collection.</p></details>
+        <details><summary>How do I cancel the Club?</summary><p>On iPhone, open the Settings app → your name → Subscriptions. On Android, open Google Play → your profile picture → Payments &amp; subscriptions. Cancel at least 24 hours before the period ends. Deleting the app doesn’t cancel it.</p></details>
+        <details><summary>I bought Remove ads before. Do I keep it?</summary><p>Yes, forever. On a new phone, use Restore purchases in the app’s Settings, signed in to the same store account you bought it with.</p></details>
+        <details><summary>How do I delete my Fortune Wall posts?</summary><p>In the app, open Settings and tap Delete my posts. It removes your posts and reactions right away. Posts also disappear on their own after 7 days. <a href="/fortune-cookie-delete-data/">More about deleting your data</a></p></details>
+        <details><summary>I have a new phone. Will my collection move with me?</summary><p>There’s no account, so your streak and collection are saved on your phone, not with us. They can come along if you restore the new phone from the old one’s backup. We can’t recover them for you.</p></details>
+        <details><summary>Is there an Apple Watch app?</summary><p>Yes, it comes with the iPhone app. You can crack today’s cookie on your wrist and add your streak and fortune to the watch face.</p></details>
+        <details><summary>Are the fortunes real predictions?</summary><p>No, they’re just for fun. All 888 were written for this app, and they aren’t advice of any kind.</p></details>
+    </div>
+  </section>
+
+  <section class="deep last">
+    <div class="wrap">
+      <h2>Your first cookie is waiting</h2>
+      <div class="stores">
+          <a class="ios" href="https://apps.apple.com/app/id6827300837"><img src="../assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+          <a class="android" href="https://play.google.com/store/apps/details?id=com.soluntion.fortunecookie"><img src="../assets/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
+        </div>
+      <p class="fine">Free to install, with ads and an optional subscription. iPhone needs iOS 17 or later.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="links">
+      <a href="/">All our apps</a>
+      <a href="/fortune-cookie-privacy/">Privacy policy</a>
+      <a href="/fortune-cookie-terms/">Terms of use</a>
+      <a href="/fortune-cookie-delete-data/">Delete your data</a>
+      <a href="mailto:support@soluntion.com?subject=Fortune%20Cookie">Contact</a>
+    </div>
+    <p>&copy; 2026 Soluntion Labs. Apple, Apple Watch and the App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </div>
+</footer>
+
+<script>
+// The cookie at the top. Fortunes, colors and the odds of a rare cookie are the app's own.
+(() => {
+  const fortunes = {
+    "common": [
+      "Patience is just curiosity that learned to sit still.",
+      "Small steps taken daily outrun big leaps taken never.",
+      "Rest is not the opposite of work. It is the other half of it.",
+      "Ordinary days are where most of life quietly happens.",
+      "When in doubt, take a breath and a second look.",
+      "Ask the question everyone else is too proud to ask.",
+      "One brave choice can change the entire week.",
+      "Bold moves make the best stories.",
+      "Your courage is bigger than your comfort zone.",
+      "Bet on yourself. The odds are better than you think.",
+      "Your calm voice will steady a hectic day at work.",
+      "Say yes to the challenge that scares you just a little.",
+      "Take a proper lunch break. Great ideas need fuel.",
+      "Consider yourself officially fortuned.",
+      "You are the human equivalent of a warm cookie.",
+      "Today's forecast: ninety percent chance of being awesome.",
+      "Beware of cookies bearing fortunes. Oh no.",
+      "A new place will soon feel like an old friend.",
+      "Every journey begins with lacing up. Go find yours.",
+      "Treasure is wherever curiosity leads you.",
+      "Tender words travel farther than loud ones.",
+      "Your warmth is someone else's safe harbor."
+    ],
+    "golden": [
+      "Old habits fade fastest when the new ones are more fun.",
+      "Do the right thing, even when the wrong thing is easier.",
+      "Be proud of how far you have come, then keep walking.",
+      "A good day starts with a decision to make it one.",
+      "Your discipline today is freedom tomorrow."
+    ],
+    "mystery": [
+      "This fortune intentionally left blank. Oops.",
+      "Your shadow is following you. It's a fan.",
+      "You will find the end of the tape roll on the first try.",
+      "The library holds a map to somewhere you have never dreamed of.",
+      "Ride a carousel. Adventure doesn't have an age limit."
+    ],
+    "love": [
+      "Your heart knows the way home, even on cloudy days.",
+      "Your heart is a lighthouse. Someone is steering toward it.",
+      "Sweetness tastes twice as good when it is shared with a friend.",
+      "The right hug at the right time fixes a surprising amount.",
+      "Tonight, a simple dinner will taste like a celebration."
+    ]
+  };
+  const everyday = ["plain", "green", "blue", "red", "purple"];
+  const rare = { golden: ["golden", "Golden cookie"], mystery: ["chocolate", "Mystery cookie"], love: ["pink", "Love cookie"] };
+  const $ = s => document.querySelector("#demo " + s);
+  const cookie = $(".crack"), whole = $(".crack img"), open = $(".open"), hint = $(".hint");
+  const slip = $(".slip"), tag = $(".slip b"), text = $(".slip p"), numbers = $(".slip small"), again = $(".again");
+  const any = list => list[Math.floor(Math.random() * list.length)];
+  let type = "common", color = "plain", last = "", busy = false, sound;
+
+  function lucky() {
+    const set = new Set();
+    while (set.size < 6) set.add(1 + Math.floor(Math.random() * 49));
+    return [...set].sort((a, b) => a - b).join(" ");
+  }
+  function crack() {
+    if (busy) return;
+    busy = true;
+    sound = sound || new Audio("assets/crack.wav");
+    sound.currentTime = 0;
+    sound.play().catch(() => {});
+    cookie.classList.add("shake");
+    setTimeout(() => {
+      busy = false;
+      cookie.classList.remove("shake");
+      cookie.hidden = hint.hidden = true;
+      open.hidden = slip.hidden = again.hidden = false;
+      tag.hidden = type === "common";
+      if (type !== "common") { tag.className = type; tag.textContent = rare[type][1]; }
+      do text.textContent = any(fortunes[type]); while (text.textContent === last);
+      last = text.textContent;
+      numbers.textContent = "Lucky numbers " + lucky();
+      slip.classList.add("on");
+      again.focus({ preventScroll: true });
+    }, 320);
+  }
+  function next() {
+    const r = Math.random() * 1000;
+    type = r < 20 ? "golden" : r < 40 ? "mystery" : r < 50 ? "love" : "common";
+    color = type === "common" ? any(everyday) : rare[type][0];
+    whole.src = "assets/whole-" + color + ".webp";
+    open.src = "assets/open-" + color + ".webp";
+    open.hidden = slip.hidden = again.hidden = true;
+    slip.classList.remove("on");
+    cookie.hidden = hint.hidden = false;
+    hint.textContent = type === "common" ? "Tap to crack it" : "You found a rare one. Tap to crack it";
+    cookie.focus({ preventScroll: true });
+  }
+  cookie.addEventListener("click", crack);
+  again.addEventListener("click", next);
+})();
+</script>
+
+</body>
+</html>
