@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- When the iPhone app is released: change the two "Coming soon" badges to App Store links (as on /fliction/),
+     "coming soon to iPhone" in the descriptions, operatingSystem below, and the homepage card. -->
+<title>Fotiction: AI image maker and photo editor</title>
+<meta name="description" content="Describe an idea or change your own photo with words, and Fotiction makes AI images for you, four at a time. No ads, no visible watermarks. For Android, coming soon to iPhone.">
+<link rel="canonical" href="https://soluntion.com/fotiction/">
+<link rel="icon" type="image/webp" href="assets/icon.webp">
+<link rel="apple-touch-icon" href="../assets/icon-fotiction.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fotiction: one idea, four AI images">
+<meta property="og:description" content="Describe an idea or change your own photo with words, and Fotiction makes AI images for you, four at a time. No ads, no visible watermarks. For Android, coming soon to iPhone.">
+<meta property="og:url" content="https://soluntion.com/fotiction/">
+<meta property="og:image" content="https://soluntion.com/fotiction/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c1a24">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fotiction","applicationCategory":"MultimediaApplication","operatingSystem":"Android","url":"https://soluntion.com/fotiction/","image":"https://soluntion.com/fotiction/assets/share.jpg","description":"Describe an idea or change your own photo with words, and Fotiction makes AI images for you, four at a time. No ads, no visible watermarks. For Android, coming soon to iPhone.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Soluntion Labs","url":"https://soluntion.com/"}}
+</script>
+<script>if (new URLSearchParams(location.search).get("from") === "ios") document.documentElement.classList.add("from-ios");</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #1c1a24; --deep: #15131c; --panel: #272432; --line: #3b364c;
+    --fg: #f4f1fb; --muted: #b8b1c9; --violet: #8b5cf6; --lilac: #b9a1ff; --pink: #ec4899;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.6; -webkit-font-smoothing: antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--lilac); }
+  :focus-visible { outline: 3px solid var(--lilac); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .from-ios .android { display: none !important; }
+
+  header.site { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+  .brand img { display: block; height: 42px; width: auto; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: .95rem; }
+  nav a:hover { color: var(--fg); }
+
+  h1 { font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.06; letter-spacing: -.03em; margin: 22px 0 18px; text-wrap: balance; }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.2; letter-spacing: -.02em; margin: 0 0 10px; text-wrap: balance; }
+  h3 { font-size: 1.08rem; margin: 0 0 6px; }
+  p { margin: 0; }
+  .sub { color: var(--muted); max-width: 62ch; margin-bottom: 30px; }
+  section { padding: 72px 0; scroll-margin-top: 10px; }
+  section.deep { background: var(--deep); }
+
+  .hero { padding: 40px 0 80px; }
+  .hero .wrap { display: grid; gap: 48px; align-items: center; }
+  .app-name { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 1.25rem; }
+  .app-name img { width: 60px; height: 60px; border-radius: 15px; }
+  .lede { color: var(--muted); font-size: 1.18rem; max-width: 46ch; }
+  .stores { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 26px 0 8px; }
+  .stores a { line-height: 0; }
+  .stores .ios img { height: 50px; width: auto; }
+  .stores .android img { height: 75px; width: auto; }
+  .fine { color: var(--muted); font-size: .92rem; }
+
+  .soon { display: inline-flex; align-items: center; gap: 10px; }
+  .soon img { height: 50px; width: auto; opacity: .45; }
+  .soon em { color: var(--muted); font-size: .92rem; font-style: normal; }
+
+  /* One idea, four images: the violet box people type into in the app, over the set it made. */
+  .demo { position: relative; max-width: 460px; width: 100%; margin: 0 auto; }
+  .prompt { position: relative; z-index: 1; margin-bottom: 12px; background: #4a4073; border: 1.5px solid #9a86ea; border-radius: 22px; padding: 16px 18px; font-size: 1.05rem; line-height: 1.45; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+  .prompt small { display: block; color: #d5caff; font-size: .8rem; margin-top: 8px; }
+  .four { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .four img { border-radius: 20px; }
+  .demo img, .clip img, .pair img { display: block; width: 100%; height: auto; object-fit: cover; }
+
+  .row-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 28px; }
+  .row-head .sub { margin: 0; }
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 26px 16px; }
+  figure { margin: 0; }
+  .clip img { border-radius: 18px; aspect-ratio: 3/4; }
+  .clip.square img { aspect-ratio: 1; }
+  .clip.wide { grid-column: span 2; }
+  .clip.wide img { aspect-ratio: 16/9; }
+  figcaption { margin-top: 12px; font-size: .95rem; line-height: 1.45; }
+  figcaption q { quotes: "“" "”"; }
+  .clip figcaption span { display: block; color: var(--lilac); font-size: .84rem; margin-top: 4px; }
+
+  .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 28px; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: block; font-size: 1.5rem; font-weight: 700; color: var(--pink); margin-bottom: 4px; }
+  .steps p, .edits p, .rules p { color: var(--muted); }
+
+  .make { display: grid; gap: 34px; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; }
+  .chips li { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 6px 14px; font-size: .93rem; }
+  .make p { color: var(--muted); max-width: 60ch; }
+
+  .restyle { display: grid; gap: 36px; align-items: center; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 500px; width: 100%; margin: 0 auto; }
+  .pair img { aspect-ratio: 3/4; border-radius: 18px; }
+  .pair figcaption { color: var(--muted); }
+  .edits { display: grid; gap: 20px; }
+
+  .shots { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 14px; }
+  .shots figure { flex: 0 0 min(230px, 66vw); scroll-snap-align: start; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 26px; border: 1px solid var(--line); }
+  .shots figcaption { color: var(--muted); }
+
+  .pricing { display: grid; gap: 28px; }
+  .table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
+  th, td { text-align: right; padding: 11px 0 11px 14px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  thead th { color: var(--muted); font-weight: 600; font-size: .9rem; }
+  tbody th { font-weight: 600; }
+  tbody th small { display: block; color: var(--muted); font-weight: 400; font-size: .86rem; }
+  .plain { margin: 26px 0 0; padding-left: 20px; color: var(--muted); max-width: 68ch; }
+  .plain li { padding: 4px 0; }
+  .plain strong { color: var(--fg); }
+
+  .rules { display: grid; gap: 24px; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; padding: 16px 0; }
+  summary:hover { color: var(--lilac); }
+  details p { color: var(--muted); max-width: 68ch; padding: 0 0 18px; }
+  .mail { font-weight: 600; }
+
+  .last { text-align: center; }
+  .last .stores { justify-content: center; }
+  footer.site { border-top: 1px solid var(--line); padding: 28px 0 56px; color: var(--muted); font-size: .88rem; }
+  footer.site .links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  footer.site a { color: var(--muted); }
+  footer.site p { margin-top: 14px; max-width: 78ch; }
+
+  @media (min-width: 760px) {
+    .hero .wrap { grid-template-columns: 1.05fr .95fr; }
+    .gallery { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .clip.wide img { aspect-ratio: 2.07; }
+    .steps, .rules { grid-template-columns: repeat(3, 1fr); }
+    .restyle { grid-template-columns: 1fr 1fr; }
+    .pricing { grid-template-columns: 1fr 1fr; gap: 56px; }
+  }
+  @media (min-width: 1040px) { .shots figure { flex: 1 1 0; } }
+  @media (max-width: 560px) {
+    nav a { margin-left: 14px; } nav a.opt { display: none; }
+    .brand img { height: 32px; }
+    section { padding: 54px 0; }
+    .hero { padding: 20px 0 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="site wrap">
+  <a class="brand" href="/"><img src="../assets/brand/soluntion-logo-dark.svg" alt="Soluntion Labs" width="231" height="42"></a>
+  <nav>
+    <a class="opt" href="#images">Images</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#help">Help</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="app-name"><img src="assets/icon.webp" alt="" width="60" height="60">Fotiction</div>
+        <h1>One idea,<br>four AI images</h1>
+        <p class="lede">Describe what you want to see, or change your own photo with words. Fotiction makes four images in seconds and you keep the ones you like, with no ads and no visible watermarks.</p>
+        <div class="stores">
+          <span class="ios soon" role="img" aria-label="App Store version coming soon"><img src="../assets/app-store-badge.svg" alt="" width="150" height="50"><em>Coming soon</em></span>
+          <a class="android" href="https://play.google.com/store/apps/details?id=com.soluntion.fotiction"><img src="../assets/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
+        </div>
+        <p class="fine">Get 180 free points when you sign in, enough for your first two Standard sets. For ages 18 and over.</p>
+      </div>
+      <div class="demo">
+        <p class="prompt">Cute 3D cartoon baby dragon roasting marshmallows at a campfire in the forest, playful and warm<small>Standard · 4 images</small></p>
+        <div class="four"><img src="assets/dragon-1.webp" width="560" height="560" alt="A teal cartoon baby dragon roasting a marshmallow at a campfire"><img src="assets/dragon-2.webp" width="560" height="560" alt="The same idea with an orange dragon"><img src="assets/dragon-3.webp" width="560" height="560" alt="The same idea with a green dragon looking up"><img src="assets/dragon-4.webp" width="560" height="560" alt="The same idea with the green dragon on the other side of the fire"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep" id="images">
+    <div class="wrap">
+      <div class="row-head">
+        <div>
+          <h2>Made with Fotiction</h2>
+          <p class="sub">Each of these is an AI image made in the app, shown with the idea it started from. The people in them aren’t real.</p>
+        </div>
+      </div>
+      <div class="gallery">
+        <figure class="clip"><img src="assets/sunflowers.webp" width="600" height="800" loading="lazy" alt="A smiling young woman wearing a flower crown in a sunflower field"><figcaption><q>Smiling young woman with a flower crown in a sunflower field, bright summer sun, joyful mood</q><span>Premium · Photo</span></figcaption></figure>
+        <figure class="clip"><img src="assets/poster.webp" width="600" height="804" loading="lazy" alt="A vintage travel poster of a Mediterranean coastal town with sailboats"><figcaption><q>Vintage travel poster of a sunny Mediterranean coastal town, colorful houses, boats, flat retro art</q><span>Standard</span></figcaption></figure>
+        <figure class="clip"><img src="assets/birthday.webp" width="600" height="804" loading="lazy" alt="A birthday card with a pink and blue cake, candles and balloons"><figcaption><q>A cheerful birthday card with a big frosted cake, candles, balloons and confetti, and the words “Happy Birthday” in fun lettering</q><span>Standard · 3D cartoon</span></figcaption></figure>
+        <figure class="clip"><img src="assets/beagle.webp" width="600" height="804" loading="lazy" alt="A beagle puppy sitting on green grass in a park"><figcaption><q>Cute beagle puppy with floppy ears sitting on green grass in a sunny park, happy face, soft daylight</q><span>Standard · Photo</span></figcaption></figure>
+        <figure class="clip wide"><img src="assets/astronaut.webp" width="1100" height="614" loading="lazy" alt="A cartoon astronaut waving among giant lollipops on a pastel planet"><figcaption><q>Cute 3D cartoon astronaut waving on a candy-colored planet with lollipop trees, bright and playful</q><span>Standard</span></figcaption></figure>
+        <figure class="clip square"><img src="assets/macarons.webp" width="600" height="600" loading="lazy" alt="Pastel cupcakes and macarons on a pink table"><figcaption><q>Colorful macarons and cupcakes with sprinkles on a pastel pink table, bright daylight</q><span>Standard · Photo</span></figcaption></figure>
+        <figure class="clip square"><img src="assets/brunch.webp" width="600" height="600" loading="lazy" alt="A brunch table with pancakes, avocado toast and orange juice seen from above"><figcaption><q>Overhead view of a colorful brunch table, pancakes with berries, avocado toast, orange juice</q><span>Standard · Photo</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>From idea to image in three steps</h2>
+      <p class="sub">You don’t need to know how to draw or write prompts.</p>
+      <ol class="steps">
+        <li><h3>Describe it or add a photo</h3><p>Type or say what you want to see. Tap Ideas if you’re stuck, or Improve to turn a few words into a detailed prompt.</p></li>
+        <li><h3>Pick the look</h3><p>Choose a style, a shape and a quality. Tall, square and wide are all there, so it fits a wallpaper, a profile picture or a post.</p></li>
+        <li><h3>Tap Generate</h3><p>You see the price first. Four images come back, and you save or share the ones you like.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="deep">
+    <div class="wrap">
+      <h2>What you can make</h2>
+      <p class="sub">Start from words, from a photo, or from a template that does the writing for you.</p>
+      <div class="make">
+        <div><h3>Turn your photo into something new</h3><p>Pick a template or describe the change yourself. You can add a second photo to bring in another person, pet or place.</p><ul class="chips" aria-label="Photo templates"><li>Cartoon me</li><li>Anime me</li><li>Royal pet</li><li>Watercolor</li><li>Profile picture</li><li>Hero version</li><li>Holiday photo card</li><li>Beach background</li></ul></div>
+        <div><h3>Start from an idea</h3><p>Wallpapers, cards, characters and art. Use a template as it is, or change any part of it before you generate.</p><ul class="chips" aria-label="Idea templates"><li>Galaxy</li><li>Mountain sunrise</li><li>Neon city</li><li>Birthday card</li><li>Thank you card</li><li>Fantasy wizard</li><li>Cute robot</li><li>Movie poster</li><li>Tiny world</li></ul></div>
+        <div><h3>Ten styles</h3><p>Use one with your own idea or photo, or leave the style off.</p><ul class="chips" aria-label="Styles"><li>Photo</li><li>Cinematic</li><li>Anime</li><li>3D cartoon</li><li>Watercolor</li><li>Oil painting</li><li>Comic</li><li>Pixel art</li><li>Neon</li><li>Sketch</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap restyle">
+      <div class="pair">
+        <figure><img src="assets/cat.webp" width="640" height="857" loading="lazy" alt="A tabby cat sitting in a green garden"><figcaption>Before</figcaption></figure>
+        <figure><img src="assets/cat-snow.webp" width="640" height="858" loading="lazy" alt="The same cat in the same garden, now covered in snow"><figcaption>After <q>Make it a sunny winter day with fresh snow on the garden</q></figcaption></figure>
+      </div>
+      <div>
+        <h2>Change a picture by saying what you want</h2>
+        <p class="sub">Every edit makes new images, so the original stays as it was.</p>
+        <div class="edits">
+          <div><h3>Edit with words</h3><p>Change the weather, the place or the whole look of your photo.</p></div>
+          <div><h3>Variations</h3><p>Get four new images like the one you love.</p></div>
+          <div><h3>Upscale</h3><p>Double the width and height for sharper details.</p></div>
+          <div><h3>Remove background</h3><p>Get a see-through cutout and a sticker with a white outline.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep">
+    <div class="wrap">
+      <h2>Inside the app</h2>
+      <p class="sub">Available in English, Spanish, Portuguese, French, German, Italian, Indonesian, Turkish, Japanese, Korean, and Simplified and Traditional Chinese.</p>
+      <div class="shots" tabindex="0" role="region" aria-label="App screenshots">
+        <figure><img src="assets/screen-studio.webp" width="640" height="1392" loading="lazy" alt="Fotiction Studio with templates, a written idea, styles and the Generate button"><figcaption>Write an idea and see its price before you start</figcaption></figure>
+        <figure><img src="assets/screen-photo.webp" width="640" height="1392" loading="lazy" alt="A cat photo with the request for a winter day, and the snowy results"><figcaption>Add a photo and say what to change</figcaption></figure>
+        <figure><img src="assets/screen-viewer.webp" width="640" height="1392" loading="lazy" alt="A finished image of a beagle puppy with buttons for variations, upscale and remove background"><figcaption>Edit, save or share the image you like</figcaption></figure>
+        <figure><img src="assets/screen-collections.webp" width="640" height="1392" loading="lazy" alt="A grid of finished image sets"><figcaption>Every set you make, in one place</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Know the price before you start</h2>
+      <p class="sub">Images cost points, and the app shows how many before you tap Generate. You get 180 free points when you sign in.</p>
+      <div class="pricing">
+        <div class="table"><table>
+          <caption>A set of four images, in points</caption>
+          <thead><tr><th scope="col">Quality</th><th scope="col">From words</th><th scope="col">From a photo</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fast<small>Quick drafts</small></th><td>10</td><td>20</td></tr>
+            <tr><th scope="row">Standard<small>Sharp detail</small></th><td>80</td><td>80</td></tr>
+            <tr><th scope="row">Premium<small>Best quality, clear text</small></th><td>100</td><td>150</td></tr>
+          </tbody>
+        </table></div>
+        <div class="table"><table>
+          <caption>Edits to a finished image, in points</caption>
+          <thead><tr><th scope="col">Edit</th><th scope="col">Points</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Variations<small>Four new images</small></th><td>80</td></tr>
+            <tr><th scope="row">Upscale</th><td>20</td></tr>
+            <tr><th scope="row">Remove background</th><td>30</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <ul class="plain">
+        <li><strong>Point packs</strong> of 500, 1,500 or 5,000 points, with no subscription.</li>
+        <li><strong>Fotiction Plus</strong> adds 600 points every week or 2,200 every month. Unused points roll over. It renews automatically until you cancel.</li>
+        <li><strong>Failed images are refunded</strong> to your points balance automatically.</li>
+        <li>The app shows prices in your currency. Point prices can change, and the app always has the current ones.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="deep" id="safety">
+    <div class="wrap">
+      <h2>Made to be used responsibly</h2>
+      <p class="sub">Fotiction is for adults, and prompts, photos and new images go through a safety check. Breaking the rules again and again gets an account suspended.</p>
+      <div class="rules">
+        <div><h3>People need to agree</h3><p>Only use photos of people who said yes. Celebrities and other public figures aren’t allowed.</p></div>
+        <div><h3>Some things are off limits</h3><p>No nudity, nothing that harms or sexualizes minors, and no fake documents. <a href="https://fotiction.web.app/terms.html#content">Read the content rules</a></p></div>
+        <div><h3>You can report an image</h3><p>Tap the flag on any image in the app, and we’ll review it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="help">
+    <div class="wrap">
+      <h2>Questions and help</h2>
+      <p class="sub">Can’t find your answer? Write to <a class="mail" href="mailto:support@soluntion.com?subject=Fotiction">support@soluntion.com</a>.</p>
+        <details><summary>Is Fotiction free?</summary><p>The app is free to install, and you get 180 points when you sign in with Apple or Google. After that, images cost points, which you buy in packs or get with Fotiction Plus. There are no ads.</p></details>
+        <details><summary>Why do I get four images?</summary><p>AI makes something a little different each time. With four to choose from, you’re more likely to get one you love. The price you see is for the whole set.</p></details>
+        <details><summary>What happens if an image fails?</summary><p>Its points go back to your balance automatically. If some images in a set don’t pass our safety check, we hold those back and refund their share. Points aren’t refunded when the images worked but aren’t what you hoped for, so the Improve button is worth a tap before you generate.</p></details>
+        <details><summary>What happens to the photos I upload?</summary><p>We use them to make and check your images, then delete them from our servers after about 7 days. The images you make stay in your Collections until you delete them. <a href="https://fotiction.web.app/privacy.html">Read the privacy policy</a></p></details>
+        <details><summary>How do I get a refund for a purchase?</summary><p><span class="ios">On iPhone, ask Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</span> <span class="android">On Android, ask through Google Play.</span> The store you bought from decides. When a purchase is refunded, its points are removed.</p></details>
+        <details><summary>How do I cancel Fotiction Plus?</summary><p><span class="ios">On iPhone, open the Settings app → your name → Subscriptions.</span> <span class="android">On Android, open Google Play → your profile picture → Payments &amp; subscriptions.</span> Cancel at least 24 hours before the period ends. Deleting the app or your account doesn’t cancel it.</p></details>
+        <details><summary>I have a new phone. How do I get my images back?</summary><p>Install Fotiction and sign in with the same Apple or Google account you used before. Your points and images are saved with that account. If you never signed in, they stay on the old phone, so sign in there first.</p></details>
+        <details><summary>How do invite codes work?</summary><p>Your code is in Settings. When a friend signs in, enters it and makes their first images, you both get 180 points, enough for two Standard sets. You can earn this for up to 20 friends, and each new account can use one code.</p></details>
+        <details><summary>Can I use the images I make?</summary><p>Yes, within our <a href="https://fotiction.web.app/terms.html">terms of use</a> and the law. The images are AI-generated, so don’t present them as real photos, and label them where a law or platform asks you to.</p></details>
+        <details><summary>How do I delete my account?</summary><p>In Fotiction, open Settings → Delete account. It removes your images, photos, prompts and points and can’t be undone. <a href="https://fotiction.web.app/delete-account.html">Other ways to delete it</a></p></details>
+    </div>
+  </section>
+
+  <section class="deep last">
+    <div class="wrap">
+      <h2>What will you make first?</h2>
+      <div class="stores">
+          <span class="ios soon" role="img" aria-label="App Store version coming soon"><img src="../assets/app-store-badge.svg" alt="" width="150" height="50"><em>Coming soon</em></span>
+          <a class="android" href="https://play.google.com/store/apps/details?id=com.soluntion.fotiction"><img src="../assets/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
+        </div>
+      <p class="fine">Free to install, with in-app purchases.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="links">
+      <a href="/">All our apps</a>
+      <a href="https://fotiction.web.app/privacy.html">Privacy policy</a>
+      <a href="https://fotiction.web.app/terms.html">Terms of use</a>
+      <a href="https://fotiction.web.app/delete-account.html">Delete your account</a>
+      <a href="mailto:support@soluntion.com?subject=Fotiction">Contact</a>
+    </div>
+    <p>&copy; 2026 Soluntion Labs. Apple and the App Store are trademarks of Apple Inc.<span class="android"> Google Play and the Google Play logo are trademarks of Google LLC.</span></p>
+  </div>
+</footer>
+
+</body>
+</html>
