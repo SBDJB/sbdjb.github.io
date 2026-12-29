@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tracker Radar: find hidden AirTags and Bluetooth trackers</title>
+<meta name="description" content="Scan for hidden AirTags, Samsung SmartTags, Tile and Google Find Hub trackers, see which ones aren’t near their owner, and walk them down with a live signal meter. No account, and scan results stay on your phone. For iPhone and Android.">
+<link rel="canonical" href="https://soluntion.com/tracker-radar/">
+<link rel="icon" type="image/webp" href="assets/icon.webp">
+<link rel="apple-touch-icon" href="../assets/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tracker Radar: find hidden Bluetooth trackers">
+<meta property="og:description" content="Scan for hidden AirTags, Samsung SmartTags, Tile and Google Find Hub trackers, and walk them down with a live signal meter. No account, and scan results stay on your phone.">
+<meta property="og:url" content="https://soluntion.com/tracker-radar/">
+<meta property="og:image" content="https://soluntion.com/tracker-radar/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#12161a">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tracker Radar","applicationCategory":"UtilitiesApplication","operatingSystem":"iOS 17.0 or later, Android","url":"https://soluntion.com/tracker-radar/","image":"https://soluntion.com/tracker-radar/assets/share.jpg","description":"Scan for hidden AirTags, Samsung SmartTags, Tile and Google Find Hub trackers, see which ones aren’t near their owner, and walk them down with a live signal meter. No account, and scan results stay on your phone.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Soluntion Labs","url":"https://soluntion.com/"}}
+</script>
+<script>
+  // ?from=ios (from the iPhone app) or ?from=android (from the Android app) shows only that phone's details.
+  (() => { const from = new URLSearchParams(location.search).get("from");
+    if (from === "ios" || from === "android") document.documentElement.classList.add("from-" + from); })();
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #12161a; --deep: #0c0f12; --panel: #1b2127; --line: #2c353e;
+    --fg: #eef3f6; --muted: #a9b5bf; --cyan: #00e5ff; --link: #6fe4f3; --green: #3ccf7e;
+    --red: #ef5350; --orange: #f0a03a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.6; -webkit-font-smoothing: antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--link); }
+  :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .from-ios .android, .from-android .ios { display: none !important; }
+
+  header.site { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+  .brand img { display: block; height: 42px; width: auto; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: .95rem; }
+  nav a:hover { color: var(--fg); }
+
+  h1 { font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.06; letter-spacing: -.03em; margin: 22px 0 18px; text-wrap: balance; }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.2; letter-spacing: -.02em; margin: 0 0 10px; text-wrap: balance; }
+  h3 { font-size: 1.08rem; margin: 0 0 6px; }
+  p { margin: 0; }
+  .sub { color: var(--muted); max-width: 62ch; margin-bottom: 30px; }
+  section { padding: 72px 0; scroll-margin-top: 10px; }
+  section.deep { background: var(--deep); }
+
+  .hero { padding: 40px 0 80px; }
+  .hero .wrap { display: grid; gap: 48px; align-items: center; }
+  .app-name { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 1.25rem; }
+  .app-name img { width: 60px; height: 60px; border-radius: 15px; }
+  .lede { color: var(--muted); font-size: 1.18rem; max-width: 46ch; }
+  .stores { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 26px 0 8px; }
+  .stores a { line-height: 0; }
+  .stores .ios img { height: 50px; width: auto; }
+  .stores .android img { height: 75px; width: auto; }
+  .fine { color: var(--muted); font-size: .92rem; }
+
+  /* The alert a flagged tracker raises in the app, over the scan screen. */
+  .demo { position: relative; max-width: 400px; width: 100%; margin: 0 auto; padding-top: 74px; }
+  .demo img { display: block; width: 78%; height: auto; margin-left: 22%; border-radius: 26px; border: 1px solid var(--line); }
+  .alert { position: absolute; left: 0; top: 0; z-index: 1; width: 88%; background: #3a1d20; border: 1.5px solid var(--red); border-radius: 22px; padding: 16px 18px; font-size: 1.05rem; line-height: 1.45; box-shadow: 0 18px 40px rgba(0,0,0,.5); }
+  .alert strong { display: block; }
+  .alert small { display: block; color: #ffb4b0; font-size: .82rem; margin-top: 6px; letter-spacing: .02em; }
+
+  .tags { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; margin: 0; padding: 0; }
+  .tags li { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+  .tags b { display: inline-block; font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; color: #fff; border-radius: 6px; padding: 3px 9px; margin-bottom: 10px; }
+  .tags p { color: var(--muted); font-size: .95rem; }
+  .b-airtag { background: #c62828; } .b-smarttag { background: #2f5fd0; } .b-tile { background: #8e24aa; }
+  .b-findhub { background: #2e7d32; } .b-beacon { background: #455a64; }
+
+  .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 28px; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: block; font-size: 1.5rem; font-weight: 700; color: var(--cyan); margin-bottom: 4px; }
+  .steps p, .feats p, .rules p { color: var(--muted); }
+
+  .split { display: grid; gap: 36px; align-items: center; }
+  .split img { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border-radius: 26px; border: 1px solid var(--line); }
+  .feats { display: grid; gap: 20px; }
+  .level { font-weight: 700; font-size: .84rem; letter-spacing: .05em; text-transform: uppercase; }
+  .level.critical { color: var(--red); } .level.suspicious { color: var(--orange); } .level.safe { color: var(--green); }
+
+  .shots { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 14px; }
+  .shots figure { margin: 0; flex: 0 0 min(230px, 66vw); scroll-snap-align: start; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 26px; border: 1px solid var(--line); }
+  .shots figcaption { color: var(--muted); margin-top: 12px; font-size: .95rem; line-height: 1.45; }
+
+  .table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
+  th, td { text-align: left; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { color: var(--muted); font-weight: 600; font-size: .9rem; }
+  tbody th { font-weight: 600; }
+  td small { display: block; color: var(--muted); font-size: .86rem; }
+  .yes { color: var(--green); font-weight: 700; } .no { color: var(--muted); }
+  .pricing { display: grid; gap: 40px; }
+  .plain { margin: 26px 0 0; padding-left: 20px; color: var(--muted); max-width: 68ch; }
+  .plain li { padding: 4px 0; }
+  .plain strong { color: var(--fg); }
+
+  .rules { display: grid; gap: 24px; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; padding: 16px 0; }
+  summary:hover { color: var(--link); }
+  details p { color: var(--muted); max-width: 68ch; padding: 0 0 18px; }
+  .mail { font-weight: 600; }
+
+  .last { text-align: center; }
+  .last .stores { justify-content: center; }
+  footer.site { border-top: 1px solid var(--line); padding: 28px 0 56px; color: var(--muted); font-size: .88rem; }
+  footer.site .links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  footer.site a { color: var(--muted); }
+  footer.site p { margin-top: 14px; max-width: 78ch; }
+
+  @media (min-width: 760px) {
+    .hero .wrap { grid-template-columns: 1.15fr .85fr; }
+    .tags { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .steps, .rules { grid-template-columns: repeat(3, 1fr); }
+    .split { grid-template-columns: .8fr 1.2fr; }
+    .split.flip { grid-template-columns: 1.2fr .8fr; }
+    .split.flip > :first-child { order: 2; }
+    .pricing { grid-template-columns: 1.1fr .9fr; gap: 56px; }
+  }
+  @media (min-width: 1040px) { .shots figure { flex: 1 1 0; } }
+  @media (max-width: 560px) {
+    nav a { margin-left: 14px; } nav a.opt { display: none; }
+    .brand img { height: 32px; }
+    section { padding: 54px 0; }
+    .hero { padding: 20px 0 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="site wrap">
+  <a class="brand" href="/"><img src="../assets/brand/soluntion-logo-dark.svg" alt="Soluntion Labs" width="231" height="42"></a>
+  <nav>
+    <a class="opt" href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#help">Help</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="app-name"><img src="assets/icon.webp" alt="" width="60" height="60">Tracker Radar</div>
+        <h1>Find out if a hidden tracker is following you</h1>
+        <p class="lede">Tracker Radar scans for AirTags, Samsung SmartTags, Tile and Google Find Hub tags near you, points out the ones that aren’t near their owner, and helps you walk them down.</p>
+        <div class="stores">
+          <a class="ios" href="https://apps.apple.com/app/id6837612163"><img src="../assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+          <a class="android" href="https://play.google.com/store/apps/details?id=com.soluntion.trackerradar"><img src="../assets/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
+        </div>
+        <p class="fine">Free to scan. No account, and scan results stay on your phone.</p>
+      </div>
+      <div class="demo">
+        <p class="alert"><strong>Possible tracker following you</strong>Samsung SmartTag, about 0.4 m away<small>CRITICAL</small></p>
+        <img src="assets/screen-hidden-list.webp" width="640" height="1242" alt="Tracker Radar’s Hidden Trackers list showing a Google Find Hub tracker, an AirTag, a Tile and a Samsung SmartTag, each with its signal strength and estimated distance">
+      </div>
+    </div>
+  </section>
+
+  <section class="deep" id="trackers">
+    <div class="wrap">
+      <h2>The trackers it looks for</h2>
+      <p class="sub">Small Bluetooth tags made to find lost keys can also be slipped into a bag or a car. Tracker Radar knows the common ones.</p>
+      <ul class="tags">
+        <li><b class="b-airtag">AirTag</b><h3>Apple AirTag and Find My</h3><p>AirTags and other tags on Apple’s Find My network.</p></li>
+        <li><b class="b-smarttag">SmartTag</b><h3>Samsung Galaxy SmartTag</h3><p>SmartTag, SmartTag+ and SmartTag2.</p></li>
+        <li><b class="b-tile">Tile</b><h3>Tile</h3><p>Tile Mate, Slim, Sticker and Pro.</p></li>
+        <li><b class="b-findhub">Find Hub</b><h3>Google Find Hub</h3><p>Tags on Google’s Find Hub network, such as Chipolo and Pebblebee.</p></li>
+        <li><b class="b-beacon">Beacon</b><h3>Bluetooth beacons</h3><p>Eddystone beacons, plus iBeacons on Android.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2>From scan to found in three steps</h2>
+      <p class="sub">You don’t need to know anything about Bluetooth.</p>
+      <ol class="steps">
+        <li><h3>Tap Scan for Trackers</h3><p>The scan takes about 30 seconds. Every tracker it finds shows its type, signal strength and an estimated distance.</p></li>
+        <li><h3>Check the Hidden list</h3><p>Trackers that seem to be near their own owner go under Safe. The rest go under Hidden, the ones worth a closer look.</p></li>
+        <li><h3>Walk it down</h3><p>Tap Locate and move slowly. A meter fills and pings speed up as you get closer, and on many tags you can make the tracker play its own sound.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="deep">
+    <div class="wrap split">
+      <img src="assets/screen-report.webp" width="640" height="1242" loading="lazy" alt="The Report tab listing SmartTags marked Critical, Possible tracker following you, and Google Find Hub trackers marked Suspicious">
+      <div>
+        <h2>It tells you which ones matter</h2>
+        <p class="sub">A tag near you isn’t always a problem. Your neighbors’ keys and the bags on a bus carry them too. Tracker Radar looks at how long one stays with you.</p>
+        <div class="feats">
+          <div><p class="level critical">Critical</p><h3>Possible tracker following you</h3><p>The same tracker has stayed near you for a while. <span class="android">On Android, Background Monitoring (Premium) watches for this.</span> <span class="ios">On iPhone it also has to move with you, which cuts false alarms at home.</span></p></div>
+          <div><p class="level suspicious">Suspicious</p><h3>Tracker detected</h3><p>A tracker that isn’t near its owner showed up, but hasn’t stayed with you long.</p></div>
+          <div><p class="level safe">Safe</p><h3>Likely near its owner, or yours</h3><p>You can mark your own tags as Safe so they stop showing up as hidden.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split flip">
+      <img src="assets/screen-locator.webp" width="640" height="1264" loading="lazy" alt="The Proximity Locator for an AirTag showing 0.4 m, a half-filled orange meter, the words Getting Warmer, and Mute Pings and Play Sound buttons">
+      <div>
+        <h2>Then keep it watching for you</h2>
+        <p class="sub">Premium keeps checking when you’re not looking, and free reminders tell you when it’s time for another scan.</p>
+        <div class="feats">
+          <div><h3>Background Monitoring</h3><p>Get an alert if a tracker stays with you, even with the app closed. <span class="ios">On iPhone, Apple only lets apps check now and then, mostly when you travel, and AirTags can only be found while the app is open.</span></p></div>
+          <div><h3>Live Proximity Locator</h3><p>A signal meter and pings that speed up as you get closer, with Play Sound on supported tags.</p></div>
+          <div><h3>Scan History Report</h3><p>Every tracker you’ve come across, colored by how serious it is, and easy to share as text.</p></div>
+          <div><h3>Auto Re-scan</h3><p>Keep scanning without tapping again.</p></div>
+          <div><h3>Scan reminders</h3><p>A reminder when you haven’t checked in a while: daily, every 3 days or weekly. <span class="android">On Android, it can also suggest a scan after a drive, when your phone disconnects from the car.</span></p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep">
+    <div class="wrap">
+      <h2>Inside the app</h2>
+      <p class="sub">Available in 36 languages, including Arabic and Hebrew. These are Android screens; the iPhone app looks much the same.</p>
+      <div class="shots" tabindex="0" role="region" aria-label="App screenshots">
+        <figure><img src="assets/screen-hidden-list.webp" width="640" height="1242" loading="lazy" alt="Hidden Trackers list with an AirTag, a Tile, a SmartTag and a Google Find Hub tracker"><figcaption>Hidden trackers, with signal and distance</figcaption></figure>
+        <figure><img src="assets/screen-safe.webp" width="640" height="1242" loading="lazy" alt="Safe Trackers list with tags marked Likely near its own owner"><figcaption>Tags likely near their owner go under Safe</figcaption></figure>
+        <figure><img src="assets/screen-report.webp" width="640" height="1242" loading="lazy" alt="Report tab with Critical and Suspicious findings"><figcaption>The report shows what stayed with you</figcaption></figure>
+        <figure><img src="assets/screen-locator.webp" width="640" height="1264" loading="lazy" alt="Proximity Locator meter at 0.4 m with a Play Sound button"><figcaption>Walk a tracker down with the locator</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Free to scan, Premium to keep watch</h2>
+      <p class="sub">Scanning and the Safe and Hidden lists are free, with ads. Premium adds the rest and removes the ads.</p>
+      <div class="pricing">
+        <div class="table"><table>
+          <caption>What’s included</caption>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Premium</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Scan for trackers</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Safe and Hidden lists, your own tags marked Safe</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Scan reminders</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Background Monitoring and alerts</th><td class="no">–</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Live Proximity Locator</th><td class="no">–</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Scan History Report</th><td class="no">–</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Auto Re-scan</th><td class="no">–</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Ads</th><td>Yes</td><td class="yes">None</td></tr>
+          </tbody>
+        </table></div>
+        <div class="table"><table>
+          <caption>Premium, in US dollars</caption>
+          <thead><tr><th scope="col">Plan</th><th scope="col" class="ios">iPhone</th><th scope="col" class="android">Android</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Monthly</th><td class="ios">$2.99</td><td class="android">$4.98</td></tr>
+            <tr><th scope="row">Yearly</th><td class="ios">$9.99</td><td class="android">$9.99 the first year<small>then $29.98 a year</small></td></tr>
+            <tr><th scope="row">Free trial</th><td class="ios">1 week</td><td class="android">3 days on a new install<small>no payment needed</small></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <ul class="plain">
+        <li><strong>Subscriptions renew automatically</strong> until you cancel, at least 24 hours before the period ends.</li>
+        <li>The store shows prices in your currency, and they can differ by country. The app always has the current ones.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="deep" id="privacy">
+    <div class="wrap">
+      <h2>Private by design</h2>
+      <p class="sub">An app that looks for trackers shouldn’t track you.</p>
+      <div class="rules">
+        <div><h3>Scans stay on your phone</h3><p>Tracker Radar has no server. What it finds, and the names you give tags, never leave your phone.</p></div>
+        <div><h3>No account, no analytics</h3><p>There’s nothing to sign up for, and no analytics or crash-reporting tools in the app.</p></div>
+        <div><h3>Ads only in the free version</h3><p>The free version shows Google AdMob ads, which may use your advertising ID. They never see your scans. <a href="/tracker-radar-privacy/">Read the privacy policy</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="help">
+    <div class="wrap">
+      <h2>Questions and help</h2>
+      <p class="sub">Can’t find your answer? Write to <a class="mail" href="mailto:support@soluntion.com?subject=Tracker%20Radar">support@soluntion.com</a>.</p>
+        <details><summary>I found a tracker. What should I do?</summary><p>If you feel unsafe, contact the police or local emergency services first. A tracker can be evidence, so think twice before throwing it away; photograph it and where you found it. Use the locator and Play Sound to find it, and see whether it’s simply someone else’s, such as a family member’s.</p></details>
+        <details><summary>Is Tracker Radar free?</summary><p>Yes. Scanning and the Safe and Hidden lists are free, with ads. Premium adds Background Monitoring, the locator, the report and Auto Re-scan, and removes the ads.</p></details>
+        <details><summary>Doesn’t my phone already warn me about trackers?</summary><p>iPhone and Android both warn about some unknown trackers traveling with you, after a while. Tracker Radar lets you check right now, see every tracker nearby, including ones that haven’t moved with you yet, and walk one down.</p></details>
+        <details><summary>Why is a tag listed as Safe?</summary><p>Some tags announce when they’re close to their owner’s phone, and Tracker Radar puts those under Safe. You can also mark your own tags as Safe. Only mark tags you know are yours, since Safe tells Tracker Radar not to worry about them.</p></details>
+        <details class="ios"><summary>Why does an AirTag show as “AirTag or Find My tracker” on iPhone?</summary><p>iPhone hides most of what AirTags broadcast from other apps, so Tracker Radar checks each unknown device in turn while the app is open. It can tell a Find My tracker apart from other devices, but not always which brand it is.</p></details>
+        <details><summary>Does it work with the app closed?</summary><p>With Premium, yes. <span class="android">On Android, Background Monitoring keeps scanning and shows a notification while it runs.</span> <span class="ios">On iPhone, Apple only lets apps check now and then, mostly when you travel, and only SmartTag, Tile and Find Hub tags, not AirTags.</span></p></details>
+        <details><summary>Can it find every tracker?</summary><p>No app can promise that. A tracker with a flat battery, out of range or not on Bluetooth won’t show up. Tracker Radar is a detection aid, not a replacement for professional safety advice.</p></details>
+        <details><summary>How do I cancel Premium?</summary><p><span class="ios">On iPhone, open the Settings app → your name → Subscriptions.</span> <span class="android">On Android, open Google Play → your profile picture → Payments &amp; subscriptions.</span> Cancel at least 24 hours before the period ends. Deleting the app doesn’t cancel it.</p></details>
+        <details><summary>How do I get a refund?</summary><p><span class="ios">On iPhone, ask Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</span> <span class="android">On Android, ask through Google Play.</span> The store you bought from decides.</p></details>
+        <details><summary>I have a new phone. How do I get Premium back?</summary><p>Install Tracker Radar with the same Apple or Google account and open the Premium screen. Your subscription comes back on its own, or tap Restore. Your scan history stays on the old phone, because it never leaves the device.</p></details>
+    </div>
+  </section>
+
+  <section class="deep last">
+    <div class="wrap">
+      <h2>Check what’s around you</h2>
+      <div class="stores">
+          <a class="ios" href="https://apps.apple.com/app/id6837612163"><img src="../assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+          <a class="android" href="https://play.google.com/store/apps/details?id=com.soluntion.trackerradar"><img src="../assets/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
+        </div>
+      <p class="fine">Free to install, with ads and an optional Premium subscription. iPhone needs iOS 17 or later.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="links">
+      <a href="/">All our apps</a>
+      <a href="/tracker-radar-privacy/">Privacy policy</a>
+      <a href="mailto:support@soluntion.com?subject=Tracker%20Radar">Contact</a>
+    </div>
+    <p>&copy; 2026 Soluntion Labs. Tracker Radar isn’t affiliated with Apple, Samsung, Tile or Google. AirTag, Find My and the App Store are trademarks of Apple Inc.<span class="android"> Google Play, the Google Play logo and Find Hub are trademarks of Google LLC.</span> If you believe you’re in danger, contact your local emergency services.</p>
+  </div>
+</footer>
+
+</body>
+</html>
