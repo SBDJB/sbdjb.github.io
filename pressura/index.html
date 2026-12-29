@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pressura: a simple, private blood pressure log</title>
+<meta name="description" content="Log blood pressure and pulse in seconds, scan your monitor with the camera, see your trends and share a PDF report with your doctor. No account, and your readings are never sent to us. For iPhone and Android.">
+<link rel="canonical" href="https://soluntion.com/pressura/">
+<link rel="icon" type="image/webp" href="assets/icon.webp">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Pressura: a simple, private blood pressure log">
+<meta property="og:description" content="Log blood pressure and pulse in seconds, scan your monitor with the camera, see your trends and share a PDF report with your doctor. No account, and your readings are never sent to us.">
+<meta property="og:url" content="https://soluntion.com/pressura/">
+<meta property="og:image" content="https://soluntion.com/pressura/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c1814">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Pressura","applicationCategory":"HealthApplication","operatingSystem":"iOS 17.0 or later, Android 8.0 or later","url":"https://soluntion.com/pressura/","image":"https://soluntion.com/pressura/assets/share.jpg","description":"Log blood pressure and pulse in seconds, scan your monitor with the camera, see your trends and share a PDF report with your doctor. No account, and your readings are never sent to us.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Soluntion Labs","url":"https://soluntion.com/"}}
+</script>
+<script>
+  // ?from=ios (from the iPhone app) or ?from=android (from the Android app) shows only that phone's details.
+  (() => { const from = new URLSearchParams(location.search).get("from");
+    if (from === "ios" || from === "android") document.documentElement.classList.add("from-" + from); })();
+</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #1c1814; --deep: #14110e; --panel: #28221b; --line: #43392c;
+    --fg: #fbf4e4; --muted: #c3b69c; --gold: #ffd76e; --link: #ffd76e; --green: #7fd08a;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.6; -webkit-font-smoothing: antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--link); }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .from-ios .android, .from-android .ios { display: none !important; }
+
+  header.site { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+  .brand img { display: block; height: 42px; width: auto; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: .95rem; }
+  nav a:hover { color: var(--fg); }
+
+  h1 { font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.06; letter-spacing: -.03em; margin: 22px 0 18px; text-wrap: balance; }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.2; letter-spacing: -.02em; margin: 0 0 10px; text-wrap: balance; }
+  h3 { font-size: 1.08rem; margin: 0 0 6px; }
+  p { margin: 0; }
+  .sub { color: var(--muted); max-width: 62ch; margin-bottom: 30px; }
+  section { padding: 72px 0; scroll-margin-top: 10px; }
+  section.deep { background: var(--deep); }
+
+  .hero { padding: 40px 0 80px; }
+  .hero .wrap { display: grid; gap: 48px; align-items: center; }
+  .app-name { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 1.25rem; }
+  .app-name img { width: 60px; height: 60px; border-radius: 15px; }
+  .lede { color: var(--muted); font-size: 1.18rem; max-width: 46ch; }
+  .stores { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 26px 0 8px; }
+  .stores a { line-height: 0; }
+  .stores .ios img { height: 50px; width: auto; }
+  .stores .android img { height: 75px; width: auto; }
+  .fine { color: var(--muted); font-size: .92rem; }
+
+  /* The app's Add reading screen, with wheels that really scroll. */
+  .demo { width: 100%; max-width: 380px; margin: 0 auto; }
+  .entry { background: #fff1bf; color: #111; border-radius: 26px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+  .entry .bar { background: #b71c1c; color: #fff; font-weight: 600; font-size: 1.1rem; padding: 16px 20px; }
+  .wheels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 16px; padding: 14px 10px; background: #fff; border: 1px solid #e2cc7a; border-radius: 16px; text-align: center; }
+  .wheels .name { font-size: .88rem; font-weight: 600; white-space: nowrap; }
+  .wheels .name::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); margin-right: 6px; }
+  .wheels .unit { font-size: .8rem; color: #3b372c; }
+  .wheel-box { position: relative; margin: 6px 4px; }
+  .wheel-box::after { content: ""; position: absolute; left: 12%; right: 12%; top: 48px; height: 48px; border: solid #3b372c; border-width: 2px 0; pointer-events: none; }
+  .wheel { height: 144px; overflow-y: scroll; scroll-snap-type: y mandatory; scrollbar-width: none; padding: 48px 0; cursor: ns-resize; font-size: 1.45rem; font-variant-numeric: tabular-nums;
+    -webkit-mask-image: linear-gradient(transparent, #000 34%, #000 66%, transparent); mask-image: linear-gradient(transparent, #000 34%, #000 66%, transparent); }
+  .wheel::-webkit-scrollbar { display: none; }
+  .wheel:focus-visible { outline-color: #b71c1c; outline-offset: -2px; }
+  .wheel span { display: block; height: 48px; line-height: 48px; scroll-snap-align: center; }
+  .result { padding: 0 20px 20px; min-height: 58px; }
+  .chip { display: inline-block; border-radius: 9px; padding: 6px 14px; font-weight: 600; color: #fff; background: var(--c); }
+  .chip.dark { color: #111; }
+  .result p { font-size: .92rem; line-height: 1.5; margin-top: 10px; }
+  .demo > .fine { text-align: center; margin-top: 14px; }
+
+  .cats { width: 100%; }
+  .cats tbody th { position: relative; padding-left: 24px; }
+  .cats i { position: absolute; left: 0; top: 1.05em; width: 12px; height: 12px; border-radius: 50%; background: var(--c); border: 1px solid rgba(255,255,255,.35); }
+  .paper { border-radius: 10px !important; max-width: 400px !important; }
+
+  .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 28px; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: block; font-size: 1.5rem; font-weight: 700; color: var(--gold); margin-bottom: 4px; }
+  .steps p, .feats p, .rules p { color: var(--muted); }
+
+  .split { display: grid; gap: 36px; align-items: center; }
+  .split img { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; border-radius: 26px; border: 1px solid var(--line); }
+  .feats { display: grid; gap: 20px; }
+
+  .shots { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 14px; }
+  .shots figure { margin: 0; flex: 0 0 min(230px, 66vw); scroll-snap-align: start; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 26px; border: 1px solid var(--line); }
+  .shots figcaption { color: var(--muted); margin-top: 12px; font-size: .95rem; line-height: 1.45; }
+
+  .table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
+  th, td { text-align: left; padding: 11px 14px 11px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { color: var(--muted); font-weight: 600; font-size: .9rem; }
+  tbody th { font-weight: 600; }
+  td small { display: block; color: var(--muted); font-size: .86rem; }
+  .yes { color: var(--green); font-weight: 700; } .no { color: var(--muted); }
+  .pricing { display: grid; gap: 40px; }
+  .plain { margin: 26px 0 0; padding-left: 20px; color: var(--muted); max-width: 68ch; }
+  .plain li { padding: 4px 0; }
+  .plain strong { color: var(--fg); }
+
+  .rules { display: grid; gap: 24px; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; padding: 16px 0; }
+  summary:hover { color: var(--link); }
+  details p { color: var(--muted); max-width: 68ch; padding: 0 0 18px; }
+  .mail { font-weight: 600; }
+
+  .last { text-align: center; }
+  .last .stores { justify-content: center; }
+  footer.site { border-top: 1px solid var(--line); padding: 28px 0 56px; color: var(--muted); font-size: .88rem; }
+  footer.site .links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  footer.site a { color: var(--muted); }
+  footer.site p { margin-top: 14px; max-width: 78ch; }
+
+  @media (min-width: 760px) {
+    .hero .wrap { grid-template-columns: 1.15fr .85fr; }
+    .steps, .rules { grid-template-columns: repeat(3, 1fr); }
+    .split { grid-template-columns: .8fr 1.2fr; }
+    .split.flip { grid-template-columns: 1.2fr .8fr; }
+    .split.flip > :first-child { order: 2; }
+    .pricing { grid-template-columns: 1.1fr .9fr; gap: 56px; }
+  }
+  @media (min-width: 1040px) { .shots figure { flex: 1 1 0; } }
+  @media (max-width: 560px) {
+    nav a { margin-left: 14px; } nav a.opt { display: none; }
+    .brand img { height: 32px; }
+    section { padding: 54px 0; }
+    .hero { padding: 20px 0 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="site wrap">
+  <a class="brand" href="/"><img src="../assets/brand/soluntion-logo-dark.svg" alt="Soluntion Labs" width="231" height="42"></a>
+  <nav>
+    <a class="opt" href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#help">Help</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="app-name"><img src="assets/icon.webp" alt="" width="60" height="60">Pressura</div>
+        <h1>Log your blood pressure in seconds</h1>
+        <p class="lede">Scroll to your numbers or scan them from your monitor. Pressura keeps every reading, shows how your weeks and months look, and makes a clear report for your doctor.</p>
+        <div class="stores">
+          <a class="ios" href="https://apps.apple.com/app/id6837047321"><img src="../assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+          <a class="android" href="https://play.google.com/store/apps/details?id=com.soluntion.pressura"><img src="../assets/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
+        </div>
+        <p class="fine">Free, with no account. In 36 languages.</p>
+      </div>
+      <div class="demo">
+        <noscript><style>.entry, .try { display: none; }</style><img src="assets/screen-entry.webp" width="640" height="1292" style="width:78%;height:auto;margin:0 auto;display:block;border-radius:26px" alt="Pressura’s Add reading screen with scroll wheels for systolic, diastolic and pulse"></noscript>
+        <div class="entry" role="group" aria-label="Try the scroll wheels from the app">
+          <div class="bar">Add reading</div>
+          <div class="wheels">
+            <div style="--dot:#3f2b96"><div class="name">Systolic</div><div class="wheel-box"><div class="wheel" data-name="Systolic" data-min="70" data-max="250" data-value="118"></div></div><div class="unit">mmHg</div></div>
+            <div style="--dot:#00897b"><div class="name">Diastolic</div><div class="wheel-box"><div class="wheel" data-name="Diastolic" data-min="40" data-max="150" data-value="76"></div></div><div class="unit">mmHg</div></div>
+            <div style="--dot:#e69500"><div class="name">Pulse</div><div class="wheel-box"><div class="wheel" data-name="Pulse" data-min="35" data-max="200" data-value="70"></div></div><div class="unit">BPM</div></div>
+          </div>
+          <div class="result" aria-live="polite"></div>
+        </div>
+        <p class="fine try">Try it: scroll the wheels. Nothing here is saved or sent.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep" id="how">
+    <div class="wrap">
+      <h2>From monitor to logbook in three steps</h2>
+      <p class="sub">You measure with your own blood pressure monitor. Pressura does the writing down.</p>
+      <ol class="steps">
+        <li><h3>Take a reading</h3><p>Sit quietly for five minutes, then measure. If you’d like a second reading, Pressura times the minute in between and averages the two.</p></li>
+        <li><h3>Log it</h3><p>The wheels start at your last reading, so it’s usually a flick or two. Or take a photo of the monitor’s display, and check the numbers Pressura fills in.</p></li>
+        <li><h3>See how you’re doing</h3><p>Today, week, month and year views show your averages and ranges. Tap any day to see every reading, with its time and note.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <img src="assets/screen-today.webp" width="640" height="1292" loading="lazy" alt="Pressura’s Today screen with the day’s average, a Morning and evening card and a bar chart of two readings">
+      <div>
+        <h2>Morning and evening, without the nagging</h2>
+        <p class="sub">Regular readings tell your doctor more than a single one. Pressura helps you keep the habit.</p>
+        <div class="feats">
+          <div><h3>Reminders that know when to stay quiet</h3><p>Pick a morning and an evening time. You’re only reminded if you haven’t logged a reading yet.</p></div>
+          <div><h3>Morning and evening card</h3><p>Today shows which of the two you’ve done, and the average for each.</p></div>
+          <div><h3>Sunday summary</h3><p>A short recap of your week: your average, and how it compares with the week before.</p></div>
+          <div><h3>Home screen widget</h3><p>Your latest reading, with a button to add the next one.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep">
+    <div class="wrap split flip">
+      <img class="paper" src="assets/report.webp" width="900" height="1274" loading="lazy" alt="A sample one-page blood pressure report with averages for morning and evening, readings by category, a daily chart and a table of every reading">
+      <div>
+        <h2>A report your doctor can read at a glance</h2>
+        <p class="sub">Turn your readings into a clean PDF, then email it, message it or print it before your appointment.</p>
+        <div class="feats">
+          <div><h3>Averages first</h3><p>Overall, morning and evening, with the range of your readings.</p></div>
+          <div><h3>A daily chart</h3><p>Systolic, diastolic and pulse over the days you choose.</p></div>
+          <div><h3>Every reading</h3><p>Date, time, category and your notes, such as “before coffee”.</p></div>
+          <div><h3>The period you need</h3><p>The last 7, 30 or 90 days, or everything. A CSV file for spreadsheets is there too.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="categories">
+    <div class="wrap">
+      <h2>See where each reading falls</h2>
+      <p class="sub">Pressura labels readings with the American Heart Association’s categories for adults. When the two numbers point to different categories, the higher one counts.</p>
+      <div class="table"><table class="cats">
+          <caption>Blood pressure categories, in mmHg</caption>
+          <thead><tr><th scope="col">Category</th><th scope="col">Systolic</th><th scope="col"><span aria-hidden="true"></span></th><th scope="col">Diastolic</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><i style="--c:#2e7d32"></i>Normal</th><td>Below 120</td><td>and</td><td>Below 80</td></tr>
+            <tr><th scope="row"><i style="--c:#f9a825"></i>Elevated</th><td>120–129</td><td>and</td><td>Below 80</td></tr>
+            <tr><th scope="row"><i style="--c:#ef6c00"></i>High – Stage&nbsp;1</th><td>130–139</td><td>or</td><td>80–89</td></tr>
+            <tr><th scope="row"><i style="--c:#c62828"></i>High – Stage&nbsp;2</th><td>140 or higher</td><td>or</td><td>90 or higher</td></tr>
+            <tr><th scope="row"><i style="--c:#6a1b9a"></i>Hypertensive crisis</th><td>Above 180</td><td>or</td><td>Above 120</td></tr>
+          </tbody>
+        </table></div>
+      <ul class="plain">
+        <li>The categories are for information. One reading isn’t a diagnosis, and <strong>your doctor may set different targets for you</strong>.</li>
+        <li>For a reading in the crisis range, the app tells you to measure again and when to call emergency services.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="deep">
+    <div class="wrap">
+      <h2>Inside the app</h2>
+      <p class="sub">Large, clear numbers, in light and dark. These are Android screens with sample readings; the iPhone app looks much the same.</p>
+      <div class="shots" tabindex="0" role="region" aria-label="App screenshots">
+        <figure><img src="assets/screen-entry.webp" width="640" height="1292" loading="lazy" alt="Add reading screen with scroll wheels at 114, 74 and 71, a green Normal label, a note field and a Save button"><figcaption>Scroll to your numbers and save</figcaption></figure>
+        <figure><img src="assets/screen-today.webp" width="640" height="1292" loading="lazy" alt="Today screen with an average of 126 over 82 and a Morning and evening card"><figcaption>Your day, morning and evening</figcaption></figure>
+        <figure><img src="assets/screen-week.webp" width="640" height="1292" loading="lazy" alt="Week view with low to high ranges for each day and a Report button"><figcaption>Your week, with a report one tap away</figcaption></figure>
+        <figure><img src="assets/screen-dark.webp" width="640" height="1292" loading="lazy" alt="The Today screen in the dark theme"><figcaption>Easy on the eyes at night</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Free, with one optional purchase</h2>
+      <p class="sub">Every feature is included in the free app, which shows ads. Pay once to remove them. There is no subscription.</p>
+      <div class="pricing">
+        <div class="table"><table>
+          <caption>What’s included</caption>
+          <thead><tr><th scope="col">Feature</th><th scope="col">Free</th><th scope="col">Ads removed</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Unlimited readings and notes</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Camera scan</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Week, month and year charts</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Reminders, weekly summary and widget</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Doctor report (PDF) and CSV export</th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><th scope="row">Ads</th><td>Yes</td><td class="yes">None</td></tr>
+          </tbody>
+        </table></div>
+        <div class="table"><table>
+          <caption>Remove ads, in US dollars</caption>
+          <thead><tr><th scope="col">Purchase</th><th scope="col" class="ios">iPhone</th><th scope="col" class="android">Android</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">One time</th><td class="ios">$3.99</td><td class="android">$4.99</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <ul class="plain">
+        <li>The store shows the price in your currency, and it can differ by country. The app always has the current one.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="deep" id="privacy">
+    <div class="wrap">
+      <h2>Your readings are yours</h2>
+      <p class="sub">Health numbers are personal, so Pressura is built to keep them with you.</p>
+      <div class="rules">
+        <div><h3>Kept on your phone</h3><p>Pressura has no server, and we never see your readings. They leave your phone only when you share them, or in your phone’s own backup if you use one.</p></div>
+        <div><h3>No account, no photo kept</h3><p>There’s nothing to sign up for. A photo of your monitor is read on your phone and then discarded.</p></div>
+        <div><h3>Ads never see your readings</h3><p>The free version shows Google AdMob ads, which may use your advertising ID, but never your readings. <a href="/pressura-privacy/">Read the privacy policy</a></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="help">
+    <div class="wrap">
+      <h2>Questions and help</h2>
+      <p class="sub">Can’t find your answer? Write to <a class="mail" href="mailto:support@soluntion.com?subject=Pressura">support@soluntion.com</a>. We can help with the app, but not with medical questions.</p>
+        <details><summary>Does Pressura measure my blood pressure?</summary><p>No. A phone can’t do that. You measure with your own blood pressure monitor, and Pressura keeps the readings, shows your trends and reminds you.</p></details>
+        <details><summary>Is Pressura free?</summary><p>Yes. Every feature is free, with ads. A one-time purchase removes the ads for good. There is no subscription.</p></details>
+        <details><summary>How does the camera scan work?</summary><p>Tap the camera button and take a photo of your monitor’s display. Pressura reads the numbers on your phone and fills them in. Always check each one against the monitor before you save. If it can’t read them, fill the photo with the display, hold the phone straight and avoid glare.</p></details>
+        <details><summary>Why does it suggest a second reading?</summary><p>Doctors suggest taking two readings, one minute apart, and using the average. Pressura can time the minute for you and average the two. You can turn the suggestion off.</p></details>
+        <details><summary>How do I send my readings to my doctor?</summary><p>In Readings, tap Report, choose the last 7, 30 or 90 days or all readings, and share the PDF by email, message or print. You can also export every reading as a CSV file from Settings, which opens in any spreadsheet.</p></details>
+        <details><summary>Can I add a reading I took earlier?</summary><p>Yes. Tap Change next to the date and time before you save. You can also edit or delete any reading later.</p></details>
+        <details><summary>I have a new phone. What happens to my readings?</summary><p>Pressura has no account, so readings move only with your phone’s own backup. <span class="ios">On iPhone, they’re part of your iCloud or computer backup if you use one.</span> <span class="android">On Android, they can be part of your Google backup if it’s turned on.</span> Before you switch, export a CSV or a PDF so you have a copy. Pressura can’t import those files back.</p></details>
+        <details><summary>I bought Remove ads. How do I get it back?</summary><p>Open Settings in Pressura and tap Restore purchase, signed in to the same Apple or Google account you bought it with. Buying on iPhone doesn’t carry over to Android, or the other way around.</p></details>
+        <details><summary>How do I get a refund?</summary><p><span class="ios">On iPhone, ask Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</span> <span class="android">On Android, ask through Google Play.</span> The store you bought from decides.</p></details>
+    </div>
+  </section>
+
+  <section class="deep last">
+    <div class="wrap">
+      <h2>Start with your next reading</h2>
+      <div class="stores">
+          <a class="ios" href="https://apps.apple.com/app/id6837047321"><img src="../assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+          <a class="android" href="https://play.google.com/store/apps/details?id=com.soluntion.pressura"><img src="../assets/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
+        </div>
+      <p class="fine">Free to install, with ads and an optional one-time purchase. <span class="ios">iPhone needs iOS 17 or later.</span> <span class="android">Android needs version 8 or later.</span></p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="links">
+      <a href="/">All our apps</a>
+      <a href="/pressura-privacy/">Privacy policy</a>
+      <a href="mailto:support@soluntion.com?subject=Pressura">Contact</a>
+    </div>
+    <p>Pressura is a logbook for readings you take with your own monitor. It isn’t a medical device, doesn’t measure blood pressure and doesn’t give medical advice. Talk to your doctor about your readings. If you have chest pain, shortness of breath, weakness, vision changes or trouble speaking, call your local emergency number.</p>
+    <p>&copy; 2026 Soluntion Labs. Pressura isn’t affiliated with the American Heart Association. Apple and the App Store are trademarks of Apple Inc.<span class="android"> Google Play and the Google Play logo are trademarks of Google LLC.</span></p>
+  </div>
+</footer>
+
+<script>
+// The wheels from the app's Add reading screen, with the same categories and messages.
+(() => {
+  const ROW = 48, result = document.querySelector(".result");
+  const wheels = [...document.querySelectorAll(".wheel")].map(el => {
+    const min = +el.dataset.min, max = +el.dataset.max;
+    for (let n = min; n <= max; n++) el.append(Object.assign(document.createElement("span"), { textContent: n }));
+    const wheel = { el, value: +el.dataset.value };
+    const go = (n, smooth) => el.scrollTo({ top: (Math.min(max, Math.max(min, n)) - min) * ROW, behavior: smooth ? "smooth" : "instant" });
+    const set = n => { wheel.value = n; el.setAttribute("aria-valuenow", n); };
+    for (const [k, v] of Object.entries({ role: "spinbutton", tabindex: 0, "aria-label": el.dataset.name, "aria-valuemin": min, "aria-valuemax": max })) el.setAttribute(k, v);
+    set(wheel.value); go(wheel.value);
+    el.addEventListener("scroll", () => {
+      const n = Math.min(max, Math.max(min, min + Math.round(el.scrollTop / ROW)));
+      if (n !== wheel.value) { set(n); later(); }
+    }, { passive: true });
+    el.addEventListener("click", e => { if (e.target !== el) go(+e.target.textContent, true); });
+    el.addEventListener("keydown", e => {
+      const step = { ArrowUp: 1, ArrowDown: -1, PageUp: 10, PageDown: -10 }[e.key];
+      const to = e.key === "Home" ? min : e.key === "End" ? max : step ? wheel.value + step : null;
+      if (to !== null) { e.preventDefault(); go(to); }
+    });
+    return wheel;
+  });
+  const category = (s, d) => s > 180 || d > 120 ? ["Hypertensive crisis", "#6a1b9a"] : s >= 140 || d >= 90 ? ["High – Stage 2", "#c62828"]
+    : s >= 130 || d >= 80 ? ["High – Stage 1", "#ef6c00", 1] : s >= 120 ? ["Elevated", "#f9a825", 1] : ["Normal", "#2e7d32"];
+  let timer;
+  const later = () => { clearTimeout(timer); timer = setTimeout(show, 120); };
+  const show = () => {
+    const [s, d] = wheels.map(w => w.value);
+    result.textContent = "";
+    if (d >= s) { result.append(Object.assign(document.createElement("p"), { textContent: "Diastolic must be lower than systolic" })); return; }
+    const [label, color, dark] = category(s, d);
+    const chip = Object.assign(document.createElement("span"), { className: dark ? "chip dark" : "chip", textContent: label });
+    chip.style.setProperty("--c", color);
+    result.append(chip);
+    if (s > 180 || d > 120) result.append(Object.assign(document.createElement("p"), { textContent: "This reading is in the hypertensive crisis range. Wait a few minutes and measure again. If it stays this high, or you have chest pain, shortness of breath, back pain, numbness, weakness, vision changes or difficulty speaking, call emergency services." }));
+  };
+  show();
+})();
+</script>
+
+</body>
+</html>
