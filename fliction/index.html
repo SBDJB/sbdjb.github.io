@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fliction: AI video maker for iPhone and Android</title>
+<meta name="description" content="Describe an idea or add a photo, and Fliction turns it into a short AI video in about 2–3 minutes. No ads, no watermarks. For iPhone and Android.">
+<link rel="canonical" href="https://soluntion.com/fliction/">
+<link rel="icon" type="image/webp" href="assets/icon.webp">
+<link rel="apple-touch-icon" href="../assets/icon-fliction.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fliction: turn ideas and photos into AI videos">
+<meta property="og:description" content="Describe an idea or add a photo, and Fliction turns it into a short AI video in about 2–3 minutes. No ads, no watermarks. For iPhone and Android.">
+<meta property="og:url" content="https://soluntion.com/fliction/">
+<meta property="og:image" content="https://soluntion.com/fliction/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c1a24">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Fliction","applicationCategory":"MultimediaApplication","operatingSystem":"iOS 17.0 or later, Android","url":"https://soluntion.com/fliction/","image":"https://soluntion.com/fliction/assets/share.jpg","description":"Describe an idea or add a photo, and Fliction turns it into a short AI video in about 2–3 minutes. No ads, no watermarks. For iPhone and Android.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"Soluntion Labs","url":"https://soluntion.com/"}}
+</script>
+<script>if (new URLSearchParams(location.search).get("from") === "ios") document.documentElement.classList.add("from-ios");</script>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #1c1a24; --deep: #15131c; --panel: #272432; --line: #3b364c;
+    --fg: #f4f1fb; --muted: #b8b1c9; --violet: #8b5cf6; --lilac: #b9a1ff; --pink: #ec4899;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--fg); line-height: 1.6; -webkit-font-smoothing: antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--lilac); }
+  :focus-visible { outline: 3px solid var(--lilac); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  .from-ios .android { display: none !important; }
+
+  header.site { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+  .brand img { display: block; height: 42px; width: auto; }
+  nav a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: .95rem; }
+  nav a:hover { color: var(--fg); }
+
+  h1 { font-size: clamp(2.3rem, 6vw, 4rem); line-height: 1.06; letter-spacing: -.03em; margin: 22px 0 18px; text-wrap: balance; }
+  h2 { font-size: clamp(1.6rem, 3.4vw, 2.2rem); line-height: 1.2; letter-spacing: -.02em; margin: 0 0 10px; text-wrap: balance; }
+  h3 { font-size: 1.08rem; margin: 0 0 6px; }
+  p { margin: 0; }
+  .sub { color: var(--muted); max-width: 62ch; margin-bottom: 30px; }
+  section { padding: 72px 0; scroll-margin-top: 10px; }
+  section.deep { background: var(--deep); }
+
+  .hero { padding: 40px 0 80px; }
+  .hero .wrap { display: grid; gap: 48px; align-items: center; }
+  .app-name { display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 1.25rem; }
+  .app-name img { width: 60px; height: 60px; border-radius: 15px; }
+  .lede { color: var(--muted); font-size: 1.18rem; max-width: 46ch; }
+  .stores { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; margin: 26px 0 8px; }
+  .stores a { line-height: 0; }
+  .stores .ios img { height: 50px; width: auto; }
+  .stores .android img { height: 75px; width: auto; }
+  .fine { color: var(--muted); font-size: .92rem; }
+
+  /* The prompt box and its result: the same violet box people type into in the app. */
+  .demo { position: relative; max-width: 400px; width: 100%; margin: 0 auto; padding-top: 74px; }
+  .demo video { width: 78%; margin-left: 22%; border-radius: 26px; }
+  .prompt { position: absolute; left: 0; top: 0; z-index: 1; width: 88%; background: #4a4073; border: 1.5px solid #9a86ea; border-radius: 22px; padding: 16px 18px; font-size: 1.05rem; line-height: 1.45; box-shadow: 0 18px 40px rgba(0,0,0,.45); }
+  .prompt small { display: block; color: #d5caff; font-size: .8rem; margin-top: 8px; }
+  video { display: block; width: 100%; height: auto; background: #000; object-fit: cover; }
+
+  .row-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px 24px; margin-bottom: 28px; }
+  .row-head .sub { margin: 0; }
+  button.toggle { font: inherit; font-size: .92rem; font-weight: 600; color: var(--fg); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 9px 18px; cursor: pointer; }
+  button.toggle:hover { border-color: var(--lilac); }
+  button.toggle[hidden] { display: none; }
+  .gallery { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 26px 16px; }
+  figure { margin: 0; }
+  .clip video { border-radius: 18px; aspect-ratio: 9/16; }
+  .clip.wide { grid-column: span 2; }
+  .clip.wide video { aspect-ratio: 16/9; }
+  figcaption { margin-top: 12px; font-size: .95rem; line-height: 1.45; }
+  figcaption q { quotes: "“" "”"; }
+  .clip figcaption span { display: block; color: var(--lilac); font-size: .84rem; margin-top: 4px; }
+
+  .steps { list-style: none; counter-reset: s; margin: 0; padding: 0; display: grid; gap: 28px; }
+  .steps li { counter-increment: s; }
+  .steps li::before { content: counter(s); display: block; font-size: 1.5rem; font-weight: 700; color: var(--pink); margin-bottom: 4px; }
+  .steps p, .edits p, .rules p { color: var(--muted); }
+
+  .make { display: grid; gap: 34px; }
+  .chips { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 0; padding: 0; }
+  .chips li { border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 6px 14px; font-size: .93rem; }
+  .make p { color: var(--muted); max-width: 60ch; }
+
+  .restyle { display: grid; gap: 36px; align-items: center; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 460px; width: 100%; margin: 0 auto; }
+  .pair video { aspect-ratio: 9/16; border-radius: 18px; }
+  .pair figcaption { color: var(--muted); }
+  .edits { display: grid; gap: 20px; }
+
+  .shots { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 14px; }
+  .shots figure { flex: 0 0 min(230px, 66vw); scroll-snap-align: start; }
+  .shots img { display: block; width: 100%; height: auto; border-radius: 26px; border: 1px solid var(--line); }
+  .shots figcaption { color: var(--muted); }
+
+  .pricing { display: grid; gap: 28px; }
+  .table { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  caption { text-align: left; font-weight: 700; padding-bottom: 8px; }
+  th, td { text-align: right; padding: 11px 0 11px 14px; border-bottom: 1px solid var(--line); }
+  th:first-child, td:first-child { text-align: left; padding-left: 0; }
+  thead th { color: var(--muted); font-weight: 600; font-size: .9rem; }
+  tbody th { font-weight: 600; }
+  tbody th small { display: block; color: var(--muted); font-weight: 400; font-size: .86rem; }
+  .plain { margin: 26px 0 0; padding-left: 20px; color: var(--muted); max-width: 68ch; }
+  .plain li { padding: 4px 0; }
+  .plain strong { color: var(--fg); }
+
+  .rules { display: grid; gap: 24px; }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; font-size: 1.05rem; padding: 16px 0; }
+  summary:hover { color: var(--lilac); }
+  details p { color: var(--muted); max-width: 68ch; padding: 0 0 18px; }
+  .mail { font-weight: 600; }
+
+  .last { text-align: center; }
+  .last .stores { justify-content: center; }
+  footer.site { border-top: 1px solid var(--line); padding: 28px 0 56px; color: var(--muted); font-size: .88rem; }
+  footer.site .links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  footer.site a { color: var(--muted); }
+  footer.site p { margin-top: 14px; max-width: 78ch; }
+
+  @media (min-width: 760px) {
+    .hero .wrap { grid-template-columns: 1.15fr .85fr; }
+    .gallery { grid-template-columns: repeat(4, minmax(0,1fr)); }
+    .steps, .rules { grid-template-columns: repeat(3, 1fr); }
+    .restyle { grid-template-columns: 1fr 1fr; }
+    .pricing { grid-template-columns: 1fr 1fr; gap: 56px; }
+  }
+  @media (min-width: 1040px) { .shots figure { flex: 1 1 0; } }
+  @media (max-width: 560px) {
+    nav a { margin-left: 14px; } nav a.opt { display: none; }
+    .brand img { height: 32px; }
+    section { padding: 54px 0; }
+    .hero { padding: 20px 0 56px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<header class="site wrap">
+  <a class="brand" href="/"><img src="../assets/brand/soluntion-logo-dark.svg" alt="Soluntion Labs" width="231" height="42"></a>
+  <nav>
+    <a class="opt" href="#videos">Videos</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#help">Help</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <div class="app-name"><img src="assets/icon.webp" alt="" width="60" height="60">Fliction</div>
+        <h1>Turn ideas and photos into AI videos</h1>
+        <p class="lede">Describe a scene or add a photo. Fliction makes it into a short video in about 2–3 minutes, with no ads and no watermarks.</p>
+        <div class="stores">
+          <a class="ios" href="https://apps.apple.com/app/id6839092959"><img src="../assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+          <a class="android" href="https://play.google.com/store/apps/details?id=com.soluntion.fliction"><img src="../assets/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
+        </div>
+        <p class="fine">Your first video is free when you sign in. For ages 18 and over.</p>
+      </div>
+      <div class="demo">
+        <p class="prompt">A cat with a tiny umbrella walks down a rainy neon street at night<small>Premium · Neon style</small></p>
+        <video class="" src="assets/neon-cat.mp4" poster="assets/neon-cat.webp" width="480" height="854" muted loop playsinline controls preload="none" aria-label="A black cat holding a yellow umbrella walks toward the camera on a rainy neon street"></video>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep" id="videos">
+    <div class="wrap">
+      <div class="row-head">
+        <div>
+          <h2>Made with Fliction</h2>
+          <p class="sub">Each of these is an AI video made in the app, shown with the idea it started from. Some are shortened.</p>
+        </div>
+        <button class="toggle" type="button" hidden>Pause videos</button>
+      </div>
+      <div class="gallery">
+        <figure class="clip wide">
+          <video class="" src="assets/raincoat.mp4" poster="assets/raincoat.webp" width="854" height="480" muted loop playsinline controls preload="none" aria-label="A young woman in a yellow raincoat smiles and twirls on a colorful rainy city street, slow motion"></video>
+          <figcaption><q>A young woman in a yellow raincoat smiles and twirls on a colorful rainy city street, slow motion</q><span>Premium · Cinematic</span></figcaption>
+        </figure>
+        <figure class="clip ">
+          <video class="" src="assets/dragon.mp4" poster="assets/dragon.webp" width="480" height="854" muted loop playsinline controls preload="none" aria-label="A sleepy dragon curled around a stack of books in a cozy library"></video>
+          <figcaption><q>A sleepy dragon curled around a stack of books in a cozy library</q><span>Standard · 3D cartoon</span></figcaption>
+        </figure>
+        <figure class="clip ">
+          <video class="" src="assets/turtle.mp4" poster="assets/turtle.webp" width="480" height="854" muted loop playsinline controls preload="none" aria-label="A sea turtle gliding over a vibrant coral reef full of tropical fish, light rippling"></video>
+          <figcaption><q>A sea turtle gliding over a vibrant coral reef full of tropical fish, light rippling</q><span>Premium · Cinematic</span></figcaption>
+        </figure>
+        <figure class="clip ">
+          <video class="" src="assets/astronaut-cat.mp4" poster="assets/astronaut-cat.webp" width="480" height="854" muted loop playsinline controls preload="none" aria-label="A tiny astronaut cat floating inside a spaceship"></video>
+          <figcaption><q>A tiny astronaut cat floating inside a spaceship</q><span>Standard</span></figcaption>
+        </figure>
+        <figure class="clip ">
+          <video class="" src="assets/neon-cat.mp4" poster="assets/neon-cat.webp" width="480" height="854" muted loop playsinline controls preload="none" aria-label="A cat with a tiny umbrella walks down a rainy neon street at night"></video>
+          <figcaption><q>A cat with a tiny umbrella walks down a rainy neon street at night</q><span>Premium · Neon</span></figcaption>
+        </figure>
+        <figure class="clip wide">
+          <video class="" src="assets/fuji.mp4" poster="assets/fuji.webp" width="854" height="480" muted loop playsinline controls preload="none" aria-label="Snow-capped Mount Fuji across a calm lake, pink cherry blossoms along the shore, a small red pagoda, bright spring morning"></video>
+          <figcaption><q>Snow-capped Mount Fuji across a calm lake, pink cherry blossoms along the shore, a small red pagoda, bright spring morning</q><span>Premium · Cinematic</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>From idea to video in three steps</h2>
+      <p class="sub">You don’t need to know how to edit or write prompts.</p>
+      <ol class="steps">
+        <li><h3>Describe it or add a photo</h3><p>Type or say what you want to see. Tap Ideas if you’re stuck, or Improve to turn a few words into a detailed prompt.</p></li>
+        <li><h3>Pick the look</h3><p>Choose a style, a shape and a length. Vertical, wide and square are all there, from 5 to 15 seconds.</p></li>
+        <li><h3>Tap Generate</h3><p>You see the price first. Your video is ready in about 2–3 minutes, and Fliction can notify you when it’s done.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="deep">
+    <div class="wrap">
+      <h2>What you can make</h2>
+      <p class="sub">Start from words, from a photo, or from a template that does the writing for you.</p>
+      <div class="make">
+        <div><h3>Bring a photo to life</h3><p>Make your pet dance, animate an old family picture or add falling snow. You can also pick a second photo for the way the video ends.</p><ul class="chips" aria-label="Photo templates"><li>Pet dance</li><li>Old photo comes alive</li><li>Cinematic portrait</li><li>Drone flyover</li><li>Sky time-lapse</li><li>Snow day</li><li>Magic sparkles</li><li>Party time</li></ul></div>
+        <div><h3>Start from an idea</h3><p>Use a template as it is, or change any part of it before you generate.</p><ul class="chips" aria-label="Idea templates"><li>Tiny world</li><li>Cozy rainy morning</li><li>Space epic</li><li>Noir mystery</li><li>Dragon flight</li><li>Toy adventure</li><li>Neon night</li><li>Retro road trip</li></ul></div>
+        <div><h3>Eight styles</h3><p>Use one with your own idea or photo, or leave the style off.</p><ul class="chips" aria-label="Styles"><li>Cinematic</li><li>Anime</li><li>3D cartoon</li><li>Watercolor</li><li>Claymation</li><li>Neon</li><li>Vintage film</li><li>Noir</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap restyle">
+      <div class="pair">
+        <figure><video class="" src="assets/puppy.mp4" poster="assets/puppy.webp" width="480" height="854" muted loop playsinline controls preload="none" aria-label="A golden retriever puppy runs through autumn leaves"></video><figcaption>Original</figcaption></figure>
+        <figure><video class="" src="assets/puppy-anime.mp4" poster="assets/puppy-anime.webp" width="480" height="854" muted loop playsinline controls preload="none" aria-label="The same puppy video redrawn as anime"></video><figcaption>Restyled as anime</figcaption></figure>
+      </div>
+      <div>
+        <h2>Keep working on a video you like</h2>
+        <p class="sub">Every edit makes a new video, so the original stays as it was.</p>
+        <div class="edits">
+          <div><h3>Restyle</h3><p>Give the same scene a new look, such as anime, watercolor or claymation.</p></div>
+          <div><h3>Extend</h3><p>Add 5 more seconds and say what happens next.</p></div>
+          <div><h3>Add sound</h3><p>Create sound effects that match the scene.</p></div>
+          <div><h3>Upscale HD</h3><p>Make a lower-resolution video sharper.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="deep">
+    <div class="wrap">
+      <h2>Inside the app</h2>
+      <p class="sub">Available in English, Spanish, Portuguese, French, German, Italian, Indonesian, Turkish, Japanese, Korean, and Simplified and Traditional Chinese.</p>
+      <div class="shots" tabindex="0" role="region" aria-label="App screenshots">
+        <figure><img src="assets/screen-studio.webp" width="640" height="1391" loading="lazy" alt="Fliction Studio with a written idea, style and template choices, and the Generate button"><figcaption>Write an idea and see its price before you start</figcaption></figure>
+        <figure><img src="assets/screen-ideas.webp" width="640" height="1391" loading="lazy" alt="A list of prompt ideas such as Neon city street in the rain"><figcaption>Stuck? Ideas has fresh prompts to start from</figcaption></figure>
+        <figure><img src="assets/screen-player.webp" width="640" height="1391" loading="lazy" alt="A finished video of a sleepy dragon with buttons to extend, restyle, upscale and add sound"><figcaption>Edit, save or share the finished video</figcaption></figure>
+        <figure><img src="assets/screen-collections.webp" width="640" height="1391" loading="lazy" alt="A grid of finished videos marked as favorites"><figcaption>Every video you make, in one place</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <h2>Know the price before you start</h2>
+      <p class="sub">Videos cost points, and the app shows how many before you tap Generate. Your first 5-second Standard video is free when you sign in.</p>
+      <div class="pricing">
+        <div class="table"><table>
+          <caption>New videos, in points</caption>
+          <thead><tr><th scope="col">Length</th><th scope="col">5 s</th><th scope="col">10 s</th><th scope="col">15 s</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Standard<small>Fast, no sound</small></th><td>150</td><td>180</td><td>–</td></tr>
+            <tr><th scope="row">Premium<small>Best detail, with sound</small></th><td>360</td><td>720</td><td>1,080</td></tr>
+          </tbody>
+        </table></div>
+        <div class="table"><table>
+          <caption>Edits to a 5-second video, in points</caption>
+          <thead><tr><th scope="col">Edit</th><th scope="col">Points</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Extend by 5 seconds</th><td>230</td></tr>
+            <tr><th scope="row">Restyle</th><td>175</td></tr>
+            <tr><th scope="row">Add sound</th><td>35</td></tr>
+            <tr><th scope="row">Upscale HD</th><td>20</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <ul class="plain">
+        <li><strong>Point packs</strong> of 500, 1,500 or 5,000 points, with no subscription.</li>
+        <li><strong>Fliction Plus</strong> adds 600 points every week or 2,200 every month. Unused points roll over. It renews automatically until you cancel.</li>
+        <li><strong>Failed videos are refunded</strong> to your points balance automatically.</li>
+        <li>The app shows prices in your currency. Point prices can change, and the app always has the current ones.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="deep" id="safety">
+    <div class="wrap">
+      <h2>Made to be used responsibly</h2>
+      <p class="sub">Fliction is for adults, and every prompt, photo and finished video goes through a safety check.</p>
+      <div class="rules">
+        <div><h3>People need to agree</h3><p>Only use photos of people who said yes. Celebrities and other public figures aren’t allowed.</p></div>
+        <div><h3>Some things are off limits</h3><p>No nudity, and nothing involving minors. <a href="https://ai-video-generator-2f572.web.app/terms.html#content">Read the content rules</a></p></div>
+        <div><h3>You can report a video</h3><p>Tap the flag on any video in the app, and we’ll review it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="help">
+    <div class="wrap">
+      <h2>Questions and help</h2>
+      <p class="sub">Can’t find your answer? Write to <a class="mail" href="mailto:support@soluntion.com?subject=Fliction">support@soluntion.com</a>.</p>
+        <details><summary>Is Fliction free?</summary><p>The app is free to install, and you get one free video when you sign in with Apple or Google. After that, videos cost points, which you buy in packs or get with Fliction Plus. There are no ads.</p></details>
+        <details><summary>How long does a video take?</summary><p>Usually about 2–3 minutes. You can leave the app: if you allow notifications, Fliction tells you when the video is ready.</p></details>
+        <details><summary>What happens if a video fails?</summary><p>Its points go back to your balance automatically. That also happens when a finished video doesn’t pass our safety check. Points aren’t refunded when a video worked but isn’t what you hoped for, so the Improve button is worth a tap before you generate.</p></details>
+        <details><summary>How do I get a refund for a purchase?</summary><p><span class="ios">On iPhone, ask Apple at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</span> <span class="android">On Android, ask through Google Play.</span> The store you bought from decides. When a purchase is refunded, its points are removed.</p></details>
+        <details><summary>How do I cancel Fliction Plus?</summary><p><span class="ios">On iPhone, open the Settings app → your name → Subscriptions.</span> <span class="android">On Android, open Google Play → your profile picture → Payments &amp; subscriptions.</span> Cancel at least 24 hours before the period ends. Deleting the app or your account doesn’t cancel it.</p></details>
+        <details><summary>I have a new phone. How do I get my videos back?</summary><p>Install Fliction and sign in with the same Apple or Google account you used before. Your points and videos are saved with that account. If you never signed in, they stay on the old phone, so sign in there first.</p></details>
+        <details><summary>How do invite codes work?</summary><p>Your code is in Settings. When a friend signs in, enters it and makes their first video, you both get 150 points, enough for a 5-second Standard video. You can earn this for up to 20 friends, and each new account can use one code.</p></details>
+        <details><summary>Can I use the videos I make?</summary><p>Yes, within our <a href="https://ai-video-generator-2f572.web.app/terms.html">terms of use</a> and the law. The videos are AI-generated, so don’t present them as real footage, and label them where a law or platform asks you to.</p></details>
+        <details><summary>How do I delete my account?</summary><p>In Fliction, open Settings → Delete account. It removes your videos, photos, prompts and points right away and can’t be undone. <a href="https://ai-video-generator-2f572.web.app/delete-account.html">Other ways to delete it</a></p></details>
+    </div>
+  </section>
+
+  <section class="deep last">
+    <div class="wrap">
+      <h2>What will you make first?</h2>
+      <div class="stores">
+          <a class="ios" href="https://apps.apple.com/app/id6839092959"><img src="../assets/app-store-badge.svg" alt="Download on the App Store" width="150" height="50"></a>
+          <a class="android" href="https://play.google.com/store/apps/details?id=com.soluntion.fliction"><img src="../assets/google-play-badge.png" alt="Get it on Google Play" width="194" height="75"></a>
+        </div>
+      <p class="fine">Free to install, with in-app purchases. iPhone needs iOS 17 or later.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="links">
+      <a href="/">All our apps</a>
+      <a href="https://ai-video-generator-2f572.web.app/privacy.html">Privacy policy</a>
+      <a href="https://ai-video-generator-2f572.web.app/terms.html">Terms of use</a>
+      <a href="https://ai-video-generator-2f572.web.app/delete-account.html">Delete your account</a>
+      <a href="mailto:support@soluntion.com?subject=Fliction">Contact</a>
+    </div>
+    <p>&copy; 2026 Soluntion Labs. Apple and the App Store are trademarks of Apple Inc.<span class="android"> Google Play and the Google Play logo are trademarks of Google LLC.</span></p>
+  </div>
+</footer>
+
+<script>
+// Videos play only while on screen, and never on their own for people who ask for less motion.
+(() => {
+  const videos = [...document.querySelectorAll("video")];
+  const button = document.querySelector(".toggle");
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const visible = new Set();
+  let paused = false;
+  const update = v => { if (visible.has(v) && !paused) v.play().catch(() => { v.controls = true; }); else v.pause(); };
+  const watch = new IntersectionObserver(entries => entries.forEach(e => {
+    visible[e.isIntersecting ? "add" : "delete"](e.target);
+    update(e.target);
+  }), { threshold: 0.25 });
+  videos.forEach(v => { v.controls = false; watch.observe(v); });
+  button.hidden = false;
+  button.addEventListener("click", () => {
+    paused = !paused;
+    button.textContent = paused ? "Play videos" : "Pause videos";
+    videos.forEach(update);
+  });
+})();
+</script>
+
+</body>
+</html>
